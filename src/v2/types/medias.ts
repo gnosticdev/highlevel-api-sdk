@@ -9,7 +9,7 @@ export interface paths {
 		get?: never
 		put?: never
 		/**
-		 * Update File/ Folder
+		 * Update File/Folder
 		 * @description Updates a single file or folder by ID
 		 */
 		post: operations['update-media-object']
@@ -32,7 +32,7 @@ export interface paths {
 		}
 		get?: never
 		/**
-		 * Bulk Delete / Trash Files or Folders
+		 * Bulk Delete / Trash Files/Folders
 		 * @description Soft-deletes or trashes multiple files and folders in a single request
 		 */
 		put: operations['bulk-delete-media-objects']
@@ -51,7 +51,7 @@ export interface paths {
 			cookie?: never
 		}
 		/**
-		 * Get List of Files/ Folders
+		 * Get List of Files/Folders
 		 * @description Fetches list of files and folders from the media storage
 		 */
 		get: operations['fetch-media-content']
@@ -92,7 +92,7 @@ export interface paths {
 		}
 		get?: never
 		/**
-		 * Bulk Update Files/ Folders
+		 * Bulk Update Files/Folders
 		 * @description Updates metadata or status of multiple files and folders
 		 */
 		put: operations['bulk-update-media-objects']
@@ -114,7 +114,7 @@ export interface paths {
 		put?: never
 		/**
 		 * Upload File into Media Storage
-		 * @description If hosted is set to true then fileUrl is required. Else file is required. If adding a file, maximum allowed is 25 MB
+		 * @description If hosted is set to true then fileUrl is required. Else file is required. If adding a file, maximum allowed is 25 MB. For video files, the maximum allowed size is 500 MB.
 		 */
 		post: operations['upload-media-content']
 		delete?: never
@@ -482,8 +482,8 @@ export interface operations {
 				 */
 				query?: string
 				/**
-				 * @description Field to sorting the file listing by
-				 * @example createdAt
+				 * @description Field to sorting the file listing by (e.g. updatedAt, name)
+				 * @example updatedAt
 				 */
 				sortBy: string
 				/**

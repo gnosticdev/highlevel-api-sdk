@@ -14,7 +14,7 @@ export interface paths {
 		put?: never
 		/**
 		 * Create Association
-		 * @description Allow you to create contact - contact , contact - custom objects associations, will add more in the future.Documentation Link - https://doc.clickup.com/8631005/d/h/87cpx-293776/cd0f4122abc04d3
+		 * @description Allow you to create contact - contact , contact - custom objects and business - contact associations, will add more in the future.Documentation Link - https://doc.clickup.com/8631005/d/h/87cpx-293776/cd0f4122abc04d3
 		 */
 		post: operations['create-association']
 		delete?: never
@@ -51,7 +51,7 @@ export interface paths {
 		patch?: never
 		trace?: never
 	}
-	'/associations/key/{key_name}': {
+	'/associations/key/{keyName}': {
 		parameters: {
 			query?: never
 			header?: never
@@ -80,6 +80,7 @@ export interface paths {
 		}
 		/**
 		 * Get association by object keys
+		 * @deprecated
 		 * @description Get association by object keys like contacts, custom objects and opportunities. Documentation Link - https://doc.clickup.com/8631005/d/h/87cpx-293776/cd0f4122abc04d3
 		 */
 		get: operations['get-association-by-object-keys']
@@ -103,6 +104,16 @@ export interface paths {
 		/**
 		 * Create Relation for you associated entities.
 		 * @description Create Relation.Documentation Link - https://doc.clickup.com/8631005/d/h/87cpx-293776/cd0f4122abc04d3
+		 *
+		 *     **Linking a task to a company or a custom object record**
+		 *
+		 *     - `associationId`: `TASK_BUSINESS_ASSOCIATION` for a company. For a custom object, use `TASK_`, the full object key in capitals (including `CUSTOM_OBJECTS.`) and `_ASSOCIATION`: for the object key `custom_objects.pets` that is `TASK_CUSTOM_OBJECTS.PETS_ASSOCIATION`.
+		 *     - `firstRecordId`: the task id. `secondRecordId`: the company id, or the id of a record of that custom object.
+		 *     - The task and the record must both belong to `locationId`.
+		 *     - The response `id` is the relation id, `<taskId>-<recordId>`. Use it to remove the link with Delete Relation.
+		 *     - For a task in a recurring series, set `updateFutureTasks=true` to link the future tasks of the series too.
+		 *     - With an OAuth or Private Integration token, a task can be linked only to a company or a custom object record. Its contact, opportunity and task links can't be changed here.
+		 *     - Task links are not returned by Get Relations (`GET /associations/relations/{recordId}`).
 		 */
 		post: operations['create-relation']
 		delete?: never
@@ -144,6 +155,10 @@ export interface paths {
 		/**
 		 * Delete Relation
 		 * @description Delete Relation
+		 *
+		 *     **Removing a task link**
+		 *
+		 *     Use the relation id `<taskId>-<recordId>` returned when the link was created, and pass the same `associationId` as a query parameter, for example `TASK_BUSINESS_ASSOCIATION`; it is required for task links. If the task has no link to that record under that association, the request fails with 404. Set `updateFutureTasks=true` to remove the link from the future tasks of a recurring series too; the 404 check then does not apply.
 		 */
 		delete: operations['delete-relation']
 		options?: never
@@ -166,33 +181,36 @@ export interface components {
 			 * @description First Objects Key
 			 * @example custom_objects.children
 			 */
-			firstObjectKey: Record<string, never>
+			firstObjectKey: string
 			/**
 			 * @description First Objects Association Label (custom_objects.children)
 			 * @example student
 			 */
-			firstObjectLabel: Record<string, never>
+			firstObjectLabel: string
 			/**
 			 * @description Association's Unique key
 			 * @example student_teacher
 			 */
 			key: string
-			/** @example string */
+			/**
+			 * @description Your Sub Account's ID
+			 * @example ve9EPM428h8vShlRW1KT
+			 */
 			locationId: string
 			/**
 			 * @description Second Objects Key
 			 * @example contact
 			 */
-			secondObjectKey: Record<string, never>
+			secondObjectKey: string
 			/**
 			 * @description Second Object Association Label (contact)
 			 * @example Teacher
 			 */
-			secondObjectLabel: Record<string, never>
+			secondObjectLabel: string
 		}
 		createRelationReqDto: {
 			/**
-			 * @description Association's Id
+			 * @description Association's Id. For task links use `TASK_BUSINESS_ASSOCIATION` for a company, or `TASK_CUSTOM_OBJECTS.<OBJECT>_ASSOCIATION` for a custom object, for example `TASK_CUSTOM_OBJECTS.PETS_ASSOCIATION` for `custom_objects.pets`.
 			 * @example ve9EPM428h8vShlRW1KT
 			 */
 			associationId: string
@@ -223,44 +241,54 @@ export interface components {
 			 * @example 6d6f6e676f5f6576656e7473
 			 */
 			id: string
-			/** @example Association deleted successfully */
+			/**
+			 * @description Human-readable result message
+			 * @example Association deleted successfully
+			 */
 			message: string
 		}
 		GetPostSuccessfulResponseDto: {
 			/**
 			 * @description Association Type can be USER_DEFINED or SYSTEM_DEFINED
 			 * @example USER_DEFINED
+			 * @enum {string}
 			 */
-			associationType: Record<string, never>
+			associationType: 'SYSTEM_DEFINED' | 'USER_DEFINED'
 			/**
 			 * @description First Objects Key
 			 * @example custom_objects.children
 			 */
-			firstObjectKey: Record<string, never>
+			firstObjectKey: string
 			/**
 			 * @description First Objects Association Label (custom_objects.children)
 			 * @example student
 			 */
-			firstObjectLabel: Record<string, never>
-			/** @example ve9EPM428h8vShlRW1KT */
+			firstObjectLabel: string
+			/**
+			 * @description Association Id
+			 * @example ve9EPM428h8vShlRW1KT
+			 */
 			id: string
 			/**
 			 * @description First Objects Association Label (custom_objects.children)
 			 * @example student
 			 */
 			key: string
-			/** @example string */
+			/**
+			 * @description Your Sub Account's ID
+			 * @example ve9EPM428h8vShlRW1KT
+			 */
 			locationId: string
 			/**
 			 * @description Second Objects Key
 			 * @example contact
 			 */
-			secondObjectKey: Record<string, never>
+			secondObjectKey: string
 			/**
 			 * @description Second Object Association Label (contact)
 			 * @example Teacher
 			 */
-			secondObjectLabel: Record<string, never>
+			secondObjectLabel: string
 		}
 		UnauthorizedDTO: {
 			/** @example Unauthorized */
@@ -283,10 +311,16 @@ export interface components {
 			statusCode?: number
 		}
 		UpdateAssociationReqDto: {
-			/** @example student */
-			firstObjectLabel: Record<string, never>
-			/** @example tutor */
-			secondObjectLabel: Record<string, never>
+			/**
+			 * @description First Object's Association Label
+			 * @example student
+			 */
+			firstObjectLabel: string
+			/**
+			 * @description Second Object's Association Label
+			 * @example tutor
+			 */
+			secondObjectLabel: string
 		}
 	}
 	responses: never
@@ -300,9 +334,12 @@ export interface operations {
 	'find-associations': {
 		parameters: {
 			query: {
-				limit: number
+				/** @description Maximum number of records to return */
+				limit?: number
+				/** @description Your Sub Account's ID */
 				locationId: string
-				skip: number
+				/** @description Number of records to skip for pagination */
+				skip?: number
 			}
 			header: {
 				/** @description API Version */
@@ -413,6 +450,7 @@ export interface operations {
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Association Id */
 				associationId: string
 			}
 			cookie?: never
@@ -465,6 +503,7 @@ export interface operations {
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Association Id */
 				associationId: string
 			}
 			cookie?: never
@@ -521,6 +560,7 @@ export interface operations {
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Association Id */
 				associationId: string
 			}
 			cookie?: never
@@ -568,6 +608,7 @@ export interface operations {
 	'get-association-key-by-key-name': {
 		parameters: {
 			query: {
+				/** @description Your Sub Account's ID */
 				locationId: string
 			}
 			header: {
@@ -575,7 +616,8 @@ export interface operations {
 				Version: '2021-07-28'
 			}
 			path: {
-				key_name: string
+				/** @description Association's unique key */
+				keyName: string
 			}
 			cookie?: never
 		}
@@ -622,6 +664,7 @@ export interface operations {
 	'get-association-by-object-keys': {
 		parameters: {
 			query?: {
+				/** @description Your Sub Account's ID */
 				locationId?: string
 			}
 			header: {
@@ -629,6 +672,7 @@ export interface operations {
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Object key to fetch associations for */
 				objectKey: string
 			}
 			cookie?: never
@@ -675,7 +719,10 @@ export interface operations {
 	}
 	'create-relation': {
 		parameters: {
-			query?: never
+			query?: {
+				/** @description Whether to update future tasks in recurring series (only applicable for task relations) */
+				updateFutureTasks?: boolean
+			}
 			header: {
 				/** @description API Version */
 				Version: '2021-07-28'
@@ -730,18 +777,21 @@ export interface operations {
 	'get-relations-by-record-id': {
 		parameters: {
 			query: {
-				/** @description Association Ids */
-				associationIds?: string[]
-				limit: number
+				/** @description Maximum number of records to return */
+				limit?: number
 				/** @description Your Sub Account's ID */
 				locationId: string
-				skip: number
+				/** @description Number of records to skip for pagination */
+				skip?: number
+				/** @description Start after record id */
+				startAfter?: string
 			}
 			header: {
 				/** @description API Version */
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Record Id to fetch relations for */
 				recordId: string
 			}
 			cookie?: never
@@ -789,14 +839,19 @@ export interface operations {
 	'delete-relation': {
 		parameters: {
 			query: {
+				/** @description Association id of the relation. Required when removing a task link: the same `associationId` the link was created with, for example `TASK_BUSINESS_ASSOCIATION` or `TASK_CUSTOM_OBJECTS.PETS_ASSOCIATION`. */
+				associationId?: string
 				/** @description Your Sub Account's ID */
 				locationId: string
+				/** @description Whether to update future tasks in recurring series (only applicable for task relations) */
+				updateFutureTasks?: boolean
 			}
 			header: {
 				/** @description API Version */
 				Version: '2021-07-28'
 			}
 			path: {
+				/** @description Relation Id to delete */
 				relationId: string
 			}
 			cookie?: never

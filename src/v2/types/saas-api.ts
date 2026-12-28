@@ -62,6 +62,46 @@ export interface paths {
 		patch?: never
 		trace?: never
 	}
+	'/saas-api/public-api/companies/{companyId}/locations/{locationId}/wallet-balance': {
+		parameters: {
+			query?: never
+			header?: never
+			path?: never
+			cookie?: never
+		}
+		/**
+		 * Get Location Wallet Balance
+		 * @description Fetch the wallet balance for a specific location. Returns a resource object with balance details.
+		 */
+		get: operations['getLocationWalletBalance']
+		put?: never
+		post?: never
+		delete?: never
+		options?: never
+		head?: never
+		patch?: never
+		trace?: never
+	}
+	'/saas-api/public-api/companies/{companyId}/locations/{locationId}/wallet-balance/complimentary-credits': {
+		parameters: {
+			query?: never
+			header?: never
+			path?: never
+			cookie?: never
+		}
+		get?: never
+		put?: never
+		/**
+		 * Update Location Wallet Balance
+		 * @description Update the wallet balance or complimentary credit settings for a specific location. Supports partial updates via updateMask field (AIP-134 compliant).
+		 */
+		post: operations['updateLocationWalletBalance']
+		delete?: never
+		options?: never
+		head?: never
+		patch?: never
+		trace?: never
+	}
 	'/saas-api/public-api/enable-saas/{locationId}': {
 		parameters: {
 			query?: never
@@ -77,24 +117,11 @@ export interface paths {
 		 * @description <div>
 		 *                       <p>Enable SaaS for Sub-Account (Formerly Location) based on the data provided</p>
 		 *                       <div>
-		 *                         <span style= "display: inline-block;
-		 *                                     width: 25px; height: 25px;
-		 *                                     background-color: yellow;
-		 *                                     color: black;
-		 *                                     font-weight: bold;
-		 *                                     font-size: 24px;
-		 *                                     text-align: center;
-		 *                                     line-height: 22px;
-		 *                                     border: 2px solid black;
-		 *                                     border-radius: 10%;
-		 *                                     margin-right: 10px;">
-		 *                                     !
-		 *                           </span>
-		 *                           <span>
-		 *                             <strong>
-		 *                               This feature is only available on Agency Pro ($497) plan.
-		 *                             </strong>
-		 *                           </span>
+		 *     <span>
+		 *                          :::info
+		 *      This feature is only available on Agency Pro ($497) plan.
+		 *      :::
+		 *      </span>
 		 *                       </div>
 		 *                     </div>
 		 */
@@ -244,7 +271,7 @@ export interface paths {
 		 * @deprecated
 		 * @description Update SaaS subscription for given locationId and customerId
 		 */
-		put: operations['update-saas-subscription-deprecated']
+		put: operations['generate-payment-link-deprecated']
 		post?: never
 		delete?: never
 		options?: never
@@ -266,6 +293,26 @@ export interface paths {
 		get: operations['get-agency-plans']
 		put?: never
 		post?: never
+		delete?: never
+		options?: never
+		head?: never
+		patch?: never
+		trace?: never
+	}
+	'/saas/allow-attach-rebilling/{locationId}': {
+		parameters: {
+			query?: never
+			header?: never
+			path?: never
+			cookie?: never
+		}
+		get?: never
+		put?: never
+		/**
+		 * Allow Attach Rebilling
+		 * @description Marks a SaaS sub-account as awaiting rebilling attach and optionally stores the rebilling configuration that should be applied when the rebilling config is created. Sets payment_pending on the sub-account. Only allowed when the sub-account is in setup_pending state.
+		 */
+		post: operations['allow-attach-rebilling']
 		delete?: never
 		options?: never
 		head?: never
@@ -326,24 +373,11 @@ export interface paths {
 		 * @description <div>
 		 *                       <p>Enable SaaS for Sub-Account (Formerly Location) based on the data provided</p>
 		 *                       <div>
-		 *                         <span style= "display: inline-block;
-		 *                                     width: 25px; height: 25px;
-		 *                                     background-color: yellow;
-		 *                                     color: black;
-		 *                                     font-weight: bold;
-		 *                                     font-size: 24px;
-		 *                                     text-align: center;
-		 *                                     line-height: 22px;
-		 *                                     border: 2px solid black;
-		 *                                     border-radius: 10%;
-		 *                                     margin-right: 10px;">
-		 *                                     !
-		 *                           </span>
-		 *                           <span>
-		 *                             <strong>
-		 *                               This feature is only available on Agency Pro ($497) plan.
-		 *                             </strong>
-		 *                           </span>
+		 *     <span>
+		 *                          :::info
+		 *      This feature is only available on Agency Pro ($497) plan.
+		 *      :::
+		 *      </span>
 		 *                       </div>
 		 *                     </div>
 		 */
@@ -623,6 +657,88 @@ export interface components {
 			 */
 			userLimit?: number
 		}
+		AllowAttachRebillingDto: {
+			/**
+			 * @description Map of rebilling product code to its config. When provided, this gets stored on the sub-account so it can be applied when the rebilling config is created. Omit to only mark the sub-account as awaiting rebilling attach without any pre-configured products. Possible product keys: `contentAI`, `workflow_premium_actions`, `workflow_ai`, `conversationAI`, `whatsApp`, `reviewsAI`, `EmailVerification`, `funnelAI`, `domainPurchase`, `Phone`, `Email`, `agentStudio`, `askai`, `aiStudio`.
+			 * @example {
+			 *       "EmailVerification": {
+			 *         "enabled": true,
+			 *         "markup": 4,
+			 *         "price": 0.0025
+			 *       },
+			 *       "Phone": {
+			 *         "enabled": true,
+			 *         "markup": 3
+			 *       },
+			 *       "agentStudio": {
+			 *         "enabled": true,
+			 *         "markup": 8,
+			 *         "price": 0.25
+			 *       },
+			 *       "contentAI": {
+			 *         "enabled": true,
+			 *         "markup": 5,
+			 *         "price": 0.09
+			 *       },
+			 *       "domainPurchase": {
+			 *         "enabled": true,
+			 *         "markup": 3
+			 *       }
+			 *     }
+			 */
+			attachedRebillingConfig?: {
+				[key: string]: components['schemas']['AttachedRebillingProductConfigDto']
+			}
+			/**
+			 * @description Company ID owning the location
+			 * @example 5DP4iH6HLkQsiKESj6rh
+			 */
+			companyId: string
+		}
+		AllowAttachRebillingResponseDto: {
+			/**
+			 * @description Stored rebilling configuration on the location. Markup is the internal percentage value converted from the request multiplier (e.g. 4 -> 300%, 3 -> 200%).
+			 * @example {
+			 *       "EmailVerification": {
+			 *         "enabled": true,
+			 *         "markup": 300,
+			 *         "price": 0.0025
+			 *       },
+			 *       "Phone": {
+			 *         "enabled": true,
+			 *         "markup": 200
+			 *       }
+			 *     }
+			 */
+			attachedRebillingConfig: Record<string, never>
+			/**
+			 * @description Location ID the rebilling config was attached to
+			 * @example AUKAtFVo0lWezBsBQ3FE
+			 */
+			locationId: string
+			/**
+			 * @description Indicates if the allow attach rebilling operation succeeded
+			 * @example true
+			 */
+			success: boolean
+		}
+		AttachedRebillingProductConfigDto: {
+			/**
+			 * @description Enable rebilling for the product
+			 * @example true
+			 */
+			enabled: boolean
+			/**
+			 * @description Additional value to be added in terms of percentage
+			 * @example 300
+			 */
+			markup: number
+			/**
+			 * @description Product price override
+			 * @example 0.0025
+			 */
+			price?: number
+		}
 		BadRequestDTO: {
 			/**
 			 * @description Error message
@@ -709,6 +825,13 @@ export interface components {
 			 * @example true
 			 */
 			success: boolean
+		}
+		ComplimentaryCreditDTO: {
+			/**
+			 * @description Credit amount to be added
+			 * @example 100
+			 */
+			complimentaryCreditsAmount?: number
 		}
 		EnableSaasDto: {
 			companyId: string
@@ -873,6 +996,23 @@ export interface components {
 			 * @example active
 			 */
 			subscriptionStatus?: string
+		}
+		LocationWalletBalanceDto: {
+			/**
+			 * @description Current wallet balance
+			 * @example 1500.5
+			 */
+			balance: number
+			/**
+			 * @description Complimentary credits amount
+			 * @example 100
+			 */
+			complimentaryCredits: number
+			/**
+			 * @description Wallet Id
+			 * @example xyz789
+			 */
+			walletId: string
 		}
 		PauseLocationDto: {
 			/**
@@ -1145,7 +1285,6 @@ export interface components {
 				| 'EmailSmtp'
 				| 'EmailVerification'
 				| 'autoCompleteAddress'
-				| 'funnelAI'
 				| 'domainPurchase'
 				| 'Phone'
 				| 'Email'
@@ -1187,10 +1326,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1255,7 +1392,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1323,10 +1460,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1390,12 +1525,156 @@ export interface operations {
 			}
 		}
 	}
+	getLocationWalletBalance: {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/**
+				 * @description Company ID that owns the location
+				 * @example 5DP4iH6HLkQsiKESj6rh
+				 */
+				companyId: string
+				/**
+				 * @description Location ID to get wallet balance for
+				 * @example AUKAtFVo0lWezBsBQ3FE
+				 */
+				locationId: string
+			}
+			cookie?: never
+		}
+		requestBody?: never
+		responses: {
+			/** @description Location wallet balance retrieved successfully */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['LocationWalletBalanceDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Resource not found */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['ResourceNotFoundDTO']
+				}
+			}
+			/** @description Internal server error */
+			500: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['InternalServerErrorDTO']
+				}
+			}
+		}
+	}
+	updateLocationWalletBalance: {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/**
+				 * @description Company ID that owns the location
+				 * @example 5DP4iH6HLkQsiKESj6rh
+				 */
+				companyId: string
+				/**
+				 * @description Location ID to update wallet balance for
+				 * @example AUKAtFVo0lWezBsBQ3FE
+				 */
+				locationId: string
+			}
+			cookie?: never
+		}
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['ComplimentaryCreditDTO']
+			}
+		}
+		responses: {
+			/** @description Location wallet balance updated successfully */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['LocationWalletBalanceDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Resource not found */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['ResourceNotFoundDTO']
+				}
+			}
+			/** @description Internal server error */
+			500: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['InternalServerErrorDTO']
+				}
+			}
+		}
+	}
 	'enable-saas-location-deprecated': {
 		parameters: {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1469,10 +1748,8 @@ export interface operations {
 				companyId: string
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1553,7 +1830,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1612,7 +1889,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1686,10 +1963,8 @@ export interface operations {
 				page?: number
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1759,10 +2034,8 @@ export interface operations {
 				companyId: string
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1827,7 +2100,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1891,12 +2164,12 @@ export interface operations {
 			}
 		}
 	}
-	'update-saas-subscription-deprecated': {
+	'generate-payment-link-deprecated': {
 		parameters: {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/**
@@ -1964,10 +2237,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				companyId: string
@@ -1984,14 +2255,90 @@ export interface operations {
 			}
 		}
 	}
+	'allow-attach-rebilling': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/**
+				 * @description Location ID (Sub-account) to allow attach rebilling for
+				 * @example AUKAtFVo0lWezBsBQ3FE
+				 */
+				locationId: string
+			}
+			cookie?: never
+		}
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['AllowAttachRebillingDto']
+			}
+		}
+		responses: {
+			/** @description Allow attach rebilling completed successfully */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['AllowAttachRebillingResponseDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Resource not found */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['ResourceNotFoundDTO']
+				}
+			}
+			/** @description Unprocessable entity (e.g. sub-account already in saas mode activated, or not in setup_pending state) */
+			422: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Internal server error */
+			500: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['InternalServerErrorDTO']
+				}
+			}
+		}
+	}
 	'bulk-disable-saas': {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				companyId: string
@@ -2016,10 +2363,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				companyId: string
@@ -2044,10 +2389,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				locationId: string
@@ -2074,10 +2417,8 @@ export interface operations {
 				companyId: string
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				locationId: string
@@ -2097,26 +2438,39 @@ export interface operations {
 	locations: {
 		parameters: {
 			query: {
+				/**
+				 * @description Company ID to filter locations
+				 * @example 5DP4iH6HLkQsiKESj6rh
+				 */
 				companyId: string
-				customerId: string
-				subscriptionId: string
+				/**
+				 * @description Stripe customer ID to find locations for
+				 * @example cus_OD2oBjRfKEF6FV
+				 */
+				customerId?: string
+				/**
+				 * @description Stripe subscription ID to find locations for
+				 * @example sub_1NVqlLByVlfITvRXgirIdpyc
+				 */
+				subscriptionId?: string
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
 		}
 		requestBody?: never
 		responses: {
+			/** @description Locations retrieved successfully */
 			200: {
 				headers: {
 					[name: string]: unknown
 				}
-				content?: never
+				content: {
+					'application/json': string[]
+				}
 			}
 		}
 	}
@@ -2124,10 +2478,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				locationId: string
@@ -2154,10 +2506,8 @@ export interface operations {
 				page: number
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				companyId: string
@@ -2180,10 +2530,8 @@ export interface operations {
 				companyId: string
 			}
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				planId: string
@@ -2204,10 +2552,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				companyId: string
@@ -2232,10 +2578,8 @@ export interface operations {
 		parameters: {
 			query?: never
 			header: {
-				/** @description Access Token */
-				Authorization: string
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				locationId: string

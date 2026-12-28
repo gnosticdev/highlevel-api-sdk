@@ -319,10 +319,13 @@ export interface operations {
 		parameters: {
 			query: {
 				companyId: string
+				/** @description Only accepts ISO 8601 format */
 				from: string
 				/** @description Id for last document till what you want to skip */
 				lastDoc: string
-				limit: string
+				/** @description Limit of documents to return. Default is 20 */
+				limit?: string
+				/** @description Only accepts ISO 8601 format */
 				to: string
 			}
 			header: {

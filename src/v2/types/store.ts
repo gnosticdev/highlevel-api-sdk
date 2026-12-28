@@ -1339,7 +1339,7 @@ export interface components {
 			/** @enum {string} */
 			altType: 'location'
 			/**
-			 * @description The URL endpoint that GHL needs to retrieve shipping rates. This must be a public URL.
+			 * @description The URL endpoint that CRM needs to retrieve shipping rates. This must be a public URL.
 			 * @example https://example.com/get-shipping-rates
 			 */
 			callbackUrl: string
@@ -2256,7 +2256,7 @@ export interface components {
 			/** @enum {string} */
 			altType: 'location'
 			/**
-			 * @description The URL endpoint that GHL needs to retrieve shipping rates. This must be a public URL.
+			 * @description The URL endpoint that CRM needs to retrieve shipping rates. This must be a public URL.
 			 * @example https://example.com/get-shipping-rates
 			 */
 			callbackUrl: string
@@ -4623,7 +4623,7 @@ export interface components {
 			/** @enum {string} */
 			altType?: 'location'
 			/**
-			 * @description The URL endpoint that GHL needs to retrieve shipping rates. This must be a public URL.
+			 * @description The URL endpoint that CRM needs to retrieve shipping rates. This must be a public URL.
 			 * @example https://example.com/get-shipping-rates
 			 */
 			callbackUrl?: string
@@ -4771,10 +4771,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -4821,10 +4818,7 @@ export interface operations {
 	'create-shipping-carrier': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -4879,10 +4873,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping carrier that needs to be returned */
 				shippingCarrierId: string
@@ -4932,10 +4923,7 @@ export interface operations {
 	'update-shipping-carrier': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping carrier that needs to be returned */
 				shippingCarrierId: string
@@ -4993,10 +4981,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping carrier that needs to be returned */
 				shippingCarrierId: string
@@ -5056,10 +5041,7 @@ export interface operations {
 				/** @description Include shipping rates array */
 				withShippingRate?: boolean
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -5106,10 +5088,7 @@ export interface operations {
 	'create-shipping-zone': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -5166,10 +5145,7 @@ export interface operations {
 				/** @description Include shipping rates array */
 				withShippingRate?: boolean
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the item that needs to be returned */
 				shippingZoneId: string
@@ -5219,10 +5195,7 @@ export interface operations {
 	'update-shipping-zone': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the item that needs to be returned */
 				shippingZoneId: string
@@ -5280,10 +5253,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the item that needs to be returned */
 				shippingZoneId: string
@@ -5341,10 +5311,7 @@ export interface operations {
 				/** @description The starting index of the page, indicating the position from which the results should be retrieved. */
 				offset?: number
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the item that needs to be returned */
 				shippingZoneId: string
@@ -5394,10 +5361,7 @@ export interface operations {
 	'create-shipping-rate': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the item that needs to be returned */
 				shippingZoneId: string
@@ -5455,10 +5419,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping rate that needs to be returned */
 				shippingRateId: string
@@ -5510,10 +5471,7 @@ export interface operations {
 	'update-shipping-rate': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping rate that needs to be returned */
 				shippingRateId: string
@@ -5573,10 +5531,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path: {
 				/** @description ID of the shipping rate that needs to be returned */
 				shippingRateId: string
@@ -5628,10 +5583,7 @@ export interface operations {
 	'get-available-shipping-zones': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -5686,10 +5638,7 @@ export interface operations {
 				altId: string
 				altType: 'location'
 			}
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -5736,10 +5685,7 @@ export interface operations {
 	'create-store-setting': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description Access Token */
-				Authorization: string
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}

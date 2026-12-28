@@ -54,11 +54,15 @@ export interface paths {
 			path?: never
 			cookie?: never
 		}
-		get?: never
+		/**
+		 * List Actions for an Agent
+		 * @description List for actions for an agent, including any `customApi` ("API Call") actions.
+		 */
+		get: operations['get-agent-actions']
 		put?: never
 		/**
 		 * Attach Action to Agent
-		 * @description Creates and attach a new action for an AI agent. Actions define specific tasks or behaviors that the agent can perform, such as booking appointments, sending follow-ups, or collecting information.
+		 * @description Creates and attach a new action for an AI agent. Actions define specific tasks or behaviors that the agent can perform, such as booking appointments, sending follow-ups, collecting information, or making an external API call via the `customApi` ("API Call") type. For `customApi`, put the config in `details` (`details.apiConfig` is required) and a per-agent limit (up to 5) applies.
 		 */
 		post: operations['create-action']
 		delete?: never
@@ -76,18 +80,18 @@ export interface paths {
 		}
 		/**
 		 * Get Action by ID
-		 * @description Retrieves detailed information about a specific action using its unique identifier. Returns the action configuration, associated agents, and performance metrics.
+		 * @description Retrieves detailed information about a specific action using its unique identifier. Returns the action configuration, associated agents, and performance metrics. Supports both classic actions and the `customApi` ("API Call") type.
 		 */
 		get: operations['get-action-by-id']
 		/**
 		 * Update Action
-		 * @description Updates an existing action's configuration. This includes modifying the action name, description, trigger conditions, and behavior settings.
+		 * @description Updates an existing action's configuration — name, description, trigger condition and behaviour settings. For `customApi` ("API Call") actions `details.apiConfig` is optional: omit it to leave the HTTP definition untouched. When sent, it is merged ONE LEVEL DEEP over the stored config — a top-level key you send replaces the stored value outright, keys you omit are kept. Nested values (`headers`, `queryParams`, `bodyTemplate`, `parameters`, `outputFields`) are replaced whole, so send the complete object rather than just the entry you changed. `authentication` is the exception: secret fields omitted, or returned as the redacted placeholder, keep the stored secret.
 		 */
 		put: operations['update-action']
 		post?: never
 		/**
 		 * Remove Action from Agent
-		 * @description Permanently deletes an action. This will remove the action from all associated agents and cannot be undone.
+		 * @description Permanently deletes an action. This will remove the action from all associated agents and cannot be undone. Applies to both classic and `customApi` ("API Call") actions.
 		 */
 		delete: operations['delete-action']
 		options?: never
@@ -104,7 +108,8 @@ export interface paths {
 		}
 		/**
 		 * List Actions for an Agent
-		 * @description List for actions for an agent
+		 * @deprecated
+		 * @description Deprecated — use GET /conversation-ai/agents/{agentId}/actions instead. List for actions for an agent, including any `customApi` ("API Call") actions.
 		 */
 		get: operations['list-actions']
 		put?: never
@@ -133,6 +138,38 @@ export interface paths {
 		 * @description Update the followup settings for an action
 		 */
 		patch: operations['update-followup-settings']
+		trace?: never
+	}
+	'/conversation-ai/agents/{agentId}/working-hours': {
+		parameters: {
+			query?: never
+			header?: never
+			path?: never
+			cookie?: never
+		}
+		/**
+		 * Get Agent Working Hours
+		 * @description Retrieves the working-hours configuration for an AI agent: the weekly schedule, the channels it applies to, the timezone mode, and the off-hours auto-reply and follow-up settings.
+		 */
+		get: operations['get-agent-working-hours']
+		/**
+		 * Update Agent Working Hours
+		 * @description Fully replaces the working-hours configuration for an AI agent. Returns 404 when none exists yet — use the create endpoint first. This is a replace, not a merge: omitted fields are not preserved.
+		 */
+		put: operations['update-agent-working-hours']
+		/**
+		 * Create Agent Working Hours
+		 * @description Creates the working-hours configuration for an AI agent. Returns 409 when one already exists — use the update endpoint to replace it.
+		 */
+		post: operations['create-agent-working-hours']
+		/**
+		 * Delete Agent Working Hours
+		 * @description Deletes the working-hours configuration for an AI agent. The agent then replies at any time. Succeeds with deleted=false when there was nothing to delete.
+		 */
+		delete: operations['delete-agent-working-hours']
+		options?: never
+		head?: never
+		patch?: never
 		trace?: never
 	}
 	'/conversation-ai/agents/search': {
@@ -185,7 +222,15 @@ export interface components {
 			 * @example agentId123
 			 */
 			agentId?: string
-			/** @description Action-specific details. The structure depends on the action type. For TRIGGER_WORKFLOW use triggerWorkflowDto, for UPDATE_CONTACT_FIELD use updateContactFieldDto, for APPOINTMENT_BOOKING use appointmentBookingDto, for STOP_BOT use stopBotDto, for HUMAN_HAND_OVER use humanHandOverDto, for ADVANCED_FOLLOWUP use advancedFollowupDto, and for TRANSFER_BOT use transferBotDto. */
+			/**
+			 * @description Action-specific details. The structure depends on the action type. For TRIGGER_WORKFLOW use triggerWorkflowDto, for UPDATE_CONTACT_FIELD use updateContactFieldDto, for APPOINTMENT_BOOKING use appointmentBookingDto, for STOP_BOT use stopBotDto, for HUMAN_HAND_OVER use humanHandOverDto, for ADVANCED_FOLLOWUP use advancedFollowupDto, and for TRANSFER_BOT use transferBotDto.
+			 * @example {
+			 *       "workflowIds": [
+			 *         "workflow123"
+			 *       ],
+			 *       "triggerCondition": "When user requests appointment"
+			 *     }
+			 */
 			details:
 				| components['schemas']['triggerWorkflowDto']
 				| components['schemas']['updateContactFieldDto']
@@ -217,6 +262,7 @@ export interface components {
 				| 'humanHandOver'
 				| 'advancedFollowup'
 				| 'transferBot'
+				| 'customApi'
 		}
 		ActionsIdDto: {
 			/**
@@ -237,6 +283,7 @@ export interface components {
 				| 'humanHandOver'
 				| 'advancedFollowup'
 				| 'transferBot'
+				| 'customApi'
 		}
 		advancedFollowupDto: {
 			/**
@@ -244,9 +291,26 @@ export interface components {
 			 * @example true
 			 */
 			enabled: boolean
-			/** @description Sequence of followup actions to perform */
+			/**
+			 * @description Sequence of followup actions to perform
+			 * @example [
+			 *       {
+			 *         "id": 1,
+			 *         "followupTimeUnit": "hours",
+			 *         "followupTime": 2,
+			 *         "aiEnabledMessage": true
+			 *       }
+			 *     ]
+			 */
 			followupSequence: components['schemas']['FollowupSequence'][]
-			/** @description Additional settings for followup behavior */
+			/**
+			 * @description Additional settings for followup behavior
+			 * @example {
+			 *       "dynamicChannelSwitching": true,
+			 *       "followUpHours": false,
+			 *       "timezoneToUse": "contact"
+			 *     }
+			 */
 			followupSettings?: components['schemas']['FollowupSettings']
 			/**
 			 * @description ID of the followup scenario
@@ -257,6 +321,100 @@ export interface components {
 				| 'contactStoppedReplying'
 				| 'contactIsBusy'
 				| 'contactRequested'
+		}
+		ApiCallConfigDTO: {
+			/**
+			 * @description Auth config; secrets stored per-instance, write-only
+			 * @example {
+			 *       "type": "bearer",
+			 *       "token": "••••••••"
+			 *     }
+			 */
+			authentication?: Record<string, never>
+			/**
+			 * @description Request body template — object or raw JSON string. Supports {{variable}} placeholders.
+			 * @example {
+			 *       "orderId": "{{parameters.orderId}}",
+			 *       "email": "{{contact.email}}"
+			 *     }
+			 */
+			bodyTemplate?: Record<string, never>
+			/**
+			 * @description Static HTTP headers sent with every call. Secrets belong in `authentication`, not here. On update this object REPLACES the stored headers — send them all, not just the changed one.
+			 * @example {
+			 *       "Content-Type": "application/json",
+			 *       "X-Source": "conversation-ai"
+			 *     }
+			 */
+			headers?: {
+				[key: string]: string
+			}
+			/**
+			 * @description HTTP method used for the call. REQUIRED on create. Optional on update — omit it to keep the stored method.
+			 * @example GET
+			 * @enum {string}
+			 */
+			method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
+			/**
+			 * @description Dot-paths of the response fields handed back to the agent. Omit to return the whole body; use [] notation for arrays, e.g. `result[].id`.
+			 * @example [
+			 *       "data.id",
+			 *       "data.status"
+			 *     ]
+			 */
+			outputFields?: string[]
+			/**
+			 * @description JSON Schema of LLM-supplied params
+			 * @example {
+			 *       "type": "object",
+			 *       "properties": {
+			 *         "orderId": {
+			 *           "type": "string",
+			 *           "description": "The order number the caller gave"
+			 *         }
+			 *       },
+			 *       "required": [
+			 *         "orderId"
+			 *       ]
+			 *     }
+			 */
+			parameters?: {
+				[key: string]: unknown
+			}
+			/**
+			 * @description Static query-string parameters appended to the URL.
+			 * @example {
+			 *       "status": "active",
+			 *       "limit": "10"
+			 *     }
+			 */
+			queryParams?: {
+				[key: string]: string
+			}
+			/**
+			 * @description Retry the call once on a network error or a 5xx. 4xx is never retried.
+			 * @example false
+			 */
+			retryOnFailure?: boolean
+			/** @description Trimmed sample of a real response (editor Test tab). Prompt-only — inlined so the agent knows the response shape; never executed. Secrets are masked on read. */
+			sampleResponse?: {
+				[key: string]: unknown
+			}
+			/**
+			 * @description Per-request timeout in milliseconds (max 60000).
+			 * @example 15000
+			 */
+			timeoutMs?: number
+			/**
+			 * @description HTTPS endpoint; supports {{var}}. REQUIRED on create. Optional on update — omit it to keep the stored url (apiConfig merges by top-level key).
+			 * @example https://api.example.com/orders/{{orderId}}
+			 */
+			url?: string
+			/**
+			 * @description Send the body template verbatim as raw JSON instead of building it from the parameter schema.
+			 * @example false
+			 */
+			useSimpleRequestBody?: boolean
 		}
 		appointmentBookingDto: {
 			/**
@@ -331,8 +489,21 @@ export interface components {
 			/** @example 400 */
 			statusCode?: number
 		}
+		ContinueConversationsDto: {
+			/** @example true */
+			enabled: boolean
+			inactivityTimeout: components['schemas']['InactivityTimeoutDto']
+		}
 		CreateActionDTO: {
-			/** @description Action-specific details. The structure depends on the action type. For TRIGGER_WORKFLOW use triggerWorkflowDto, for UPDATE_CONTACT_FIELD use updateContactFieldDto, for APPOINTMENT_BOOKING use appointmentBookingDto, for STOP_BOT use stopBotDto, for HUMAN_HAND_OVER use humanHandOverDto, for ADVANCED_FOLLOWUP use advancedFollowupDto, and for TRANSFER_BOT use transferBotDto. */
+			/**
+			 * @description Action-specific details. The structure depends on the action type. For TRIGGER_WORKFLOW use triggerWorkflowDto, for UPDATE_CONTACT_FIELD use updateContactFieldDto, for APPOINTMENT_BOOKING use appointmentBookingDto, for STOP_BOT use stopBotDto, for HUMAN_HAND_OVER use humanHandOverDto, for ADVANCED_FOLLOWUP use advancedFollowupDto, for TRANSFER_BOT use transferBotDto, and for CUSTOM_API use CustomApiDetailsDTO (the API Call config).
+			 * @example {
+			 *       "workflowIds": [
+			 *         "workflow123"
+			 *       ],
+			 *       "triggerCondition": "When user requests appointment"
+			 *     }
+			 */
 			details:
 				| components['schemas']['triggerWorkflowDto']
 				| components['schemas']['updateContactFieldDto']
@@ -341,9 +512,14 @@ export interface components {
 				| components['schemas']['humanHandOverDto']
 				| components['schemas']['advancedFollowupDto']
 				| components['schemas']['transferBotDto']
-			/** @example Trigger a Workflow */
+				| components['schemas']['CustomApiDetailsDTO']
+			/**
+			 * @description Name of the action (3-50 characters)
+			 * @example Trigger a Workflow
+			 */
 			name: string
 			/**
+			 * @description Type of action to perform
 			 * @example triggerWorkflow
 			 * @enum {string}
 			 */
@@ -355,10 +531,20 @@ export interface components {
 				| 'humanHandOver'
 				| 'advancedFollowup'
 				| 'transferBot'
+				| 'customApi'
 		}
 		createActionResponseDTO: {
-			/** @description Created action details */
-			data: components['schemas']['ActionDataDTO']
+			/**
+			 * @description Created action details (classic action or customApi API Call action)
+			 * @example {
+			 *       "id": "actionId123",
+			 *       "name": "Trigger Workflow",
+			 *       "type": "triggerWorkflow"
+			 *     }
+			 */
+			data:
+				| components['schemas']['ActionDataDTO']
+				| components['schemas']['CustomApiActionDataDTO']
 			/**
 			 * @description Success status of the request
 			 * @example true
@@ -392,7 +578,10 @@ export interface components {
 				| 'WebChat'
 				| 'WhatsApp'
 				| 'Live_Chat'
+				| 'Email'
 			)[]
+			/** @description Complete agent prompt. When set and non-empty, used as the source of truth at generation time instead of personality, goal, and instructions. */
+			fullPrompt?: string
 			/**
 			 * @description The goal of the agent.
 			 * @example Assist customers with inquiries.
@@ -409,7 +598,13 @@ export interface components {
 			 * @example true
 			 */
 			isPrimary: boolean
-			/** @description Array of knowledge base IDs associated with this agent. */
+			/**
+			 * @description Array of knowledge base IDs associated with this agent.
+			 * @example [
+			 *       "kb_abc123",
+			 *       "kb_def456"
+			 *     ]
+			 */
 			knowledgeBaseIds?: string[]
 			/**
 			 * @description Mode of operation - OFF, SUGGESTIVE, or AUTO_PILOT
@@ -482,6 +677,52 @@ export interface components {
 			 */
 			waitTimeUnit: 'minutes' | 'seconds'
 		}
+		CustomApiActionDataDTO: {
+			/**
+			 * @description Agent ID where the action belongs
+			 * @example agentId123
+			 */
+			agentId?: string
+			/** @description API Call config — description, triggerCondition, and the HTTP definition (secrets redacted on read). */
+			details?: components['schemas']['CustomApiDetailsDTO']
+			/**
+			 * @description Unique identifier for the API Call action
+			 * @example instanceId123
+			 */
+			id: string
+			/**
+			 * @description Name of the API Call action
+			 * @example Get Orders
+			 */
+			name: string
+			/**
+			 * @description Always customApi
+			 * @example customApi
+			 * @enum {string}
+			 */
+			type: 'customApi'
+		}
+		CustomApiDetailsDTO: {
+			/** @description The self-contained HTTP definition. Required on CREATE (enforced in the handler). OPTIONAL on UPDATE — omit it to edit just name/description/triggerCondition. When sent on update it is merged ONE LEVEL DEEP over the stored config: top-level keys present replace the stored value, keys absent are kept, and nested objects/arrays (headers, queryParams, bodyTemplate, parameters, outputFields) are replaced whole — send the complete value, not just the entry that changed. Secrets are redacted on read; see `authentication` for how they round-trip. */
+			apiConfig?: components['schemas']['ApiCallConfigDTO']
+			/**
+			 * @description Optional description of the API Call action
+			 * @example Looks up an order in the fulfilment system and returns its status and delivery date.
+			 */
+			description?: string
+			/** @description Guidance the agent follows AFTER the call returns (e.g. how to phrase the reply, what not to reveal). REQUIRED on CREATE (enforced in the handler) to match the builder; on UPDATE it may be OMITTED to leave it unchanged (partial merge), but sending it blank is rejected. */
+			postActionPrompt?: string
+			/**
+			 * @description "use this when…" rule shown to the agent. REQUIRED on CREATE (enforced in the handler) to match the builder; on UPDATE it may be OMITTED to leave it unchanged, but sending it blank is rejected.
+			 * @example When the customer asks where their order is or for a delivery date.
+			 */
+			triggerCondition?: string
+		}
+		DayScheduleDto: {
+			/** @example true */
+			enabled: boolean
+			slots: components['schemas']['TimeSlotDto'][]
+		}
 		DeleteActionDataDTO: {
 			/**
 			 * @description ID of the deleted action
@@ -490,7 +731,12 @@ export interface components {
 			id: string
 		}
 		deleteActionResponseDTO: {
-			/** @description Deleted action information */
+			/**
+			 * @description Deleted action information
+			 * @example {
+			 *       "id": "actionId123"
+			 *     }
+			 */
 			data: components['schemas']['DeleteActionDataDTO']
 			/**
 			 * @description Success status of the request
@@ -509,6 +755,44 @@ export interface components {
 			 * @example true
 			 */
 			success: boolean
+		}
+		DeleteWorkingHoursPayloadDto: {
+			/**
+			 * @description Whether a config existed and was deleted.
+			 * @example true
+			 */
+			deleted: boolean
+			/**
+			 * @description AI employee id targeted.
+			 * @example wK36brxPYCOikC85FkbA
+			 */
+			employeeId: string
+		}
+		DeleteWorkingHoursResponseDto: {
+			data: components['schemas']['DeleteWorkingHoursPayloadDto']
+			/** @example true */
+			success: boolean
+		}
+		EmailNotificationRecipientsDto: {
+			/**
+			 * @description Comma-separated emails. May be empty; a blank value simply yields no custom recipient.
+			 * @example
+			 */
+			customEmail: string
+			/** @example false */
+			enabled?: boolean
+			/** @example false */
+			notifyAdmins: boolean
+			/** @example false */
+			notifyAllUsers: boolean
+			/** @example false */
+			notifyAssignedUser: boolean
+			/** @example false */
+			notifyCustomEmail: boolean
+			/** @example false */
+			notifySpecificUsers: boolean
+			/** @example [] */
+			specificUserIds: string[]
 		}
 		EmployeeListItemDTO: {
 			/**
@@ -535,7 +819,7 @@ export interface components {
 			 * @description Communication channels the agent operates on.
 			 * @example [
 			 *       "SMS",
-			 *       "LIVE_CHAT"
+			 *       "Live_Chat"
 			 *     ]
 			 */
 			channels: string[]
@@ -627,7 +911,15 @@ export interface components {
 			waitTimeUnit: 'minutes' | 'seconds'
 		}
 		EmployeeResponseDTO: {
-			/** @description List of actions associated with this agent. */
+			/**
+			 * @description List of actions associated with this agent.
+			 * @example [
+			 *       {
+			 *         "id": "actionId123",
+			 *         "type": "triggerWorkflow"
+			 *       }
+			 *     ]
+			 */
 			actions: components['schemas']['ActionsIdDto'][]
 			/**
 			 * @description Maximum number of messages in auto-pilot mode before requiring human intervention.
@@ -653,7 +945,23 @@ export interface components {
 				| 'WebChat'
 				| 'WhatsApp'
 				| 'Live_Chat'
+				| 'Email'
 			)[]
+			/** @description Email channel formatting settings. */
+			emailSettings?: Record<string, never>
+			/**
+			 * @description Email-specific wait time (max 12 hours).
+			 * @example 1
+			 */
+			emailWaitTime?: number
+			/**
+			 * @description Unit for email wait time.
+			 * @example hours
+			 * @enum {string}
+			 */
+			emailWaitTimeUnit?: 'seconds' | 'minutes' | 'hours'
+			/** @description Complete agent prompt when stored; when set and non-empty, used as the source of truth at generation time. */
+			fullPrompt?: string
 			/**
 			 * @description The goal of the agent.
 			 * @example Assist customers with inquiries
@@ -682,6 +990,8 @@ export interface components {
 			 *     ]
 			 */
 			knowledgeBaseIds?: string[]
+			/** @description Knowledge base trigger configurations */
+			knowledgeBaseTriggers?: components['schemas']['KnowledgeBaseTriggerDto'][]
 			/**
 			 * @description Current operating mode of the agent.
 			 * @example auto-pilot
@@ -736,10 +1046,23 @@ export interface components {
 			 * @enum {string}
 			 */
 			waitTimeUnit: 'minutes' | 'seconds'
+			/** @description Working-hours schedule for this agent, or null when not configured. Manage it via the /working-hours routes. */
+			workingHours?:
+				| components['schemas']['WorkingHoursConfigPayloadDto']
+				| null
 		}
 		fetchActionDetailsResponseDTO: {
-			/** @description Action details */
-			data: components['schemas']['ActionDataDTO']
+			/**
+			 * @description Action details (classic action or customApi API Call action)
+			 * @example {
+			 *       "id": "actionId123",
+			 *       "name": "Trigger Workflow",
+			 *       "type": "triggerWorkflow"
+			 *     }
+			 */
+			data:
+				| components['schemas']['ActionDataDTO']
+				| components['schemas']['CustomApiActionDataDTO']
 			/**
 			 * @description Success status of the request
 			 * @example true
@@ -747,8 +1070,20 @@ export interface components {
 			success: boolean
 		}
 		fetchActionsForEmployeeResponseDTO: {
-			/** @description Grouped actions by type */
-			data: components['schemas']['ActionDataDTO'][]
+			/**
+			 * @description Actions for the agent — classic actions and customApi (API Call) actions
+			 * @example [
+			 *       {
+			 *         "id": "actionId123",
+			 *         "name": "Trigger Workflow",
+			 *         "type": "triggerWorkflow"
+			 *       }
+			 *     ]
+			 */
+			data: (
+				| components['schemas']['ActionDataDTO']
+				| components['schemas']['CustomApiActionDataDTO']
+			)[]
 			/**
 			 * @description Success status of the request
 			 * @example true
@@ -903,10 +1238,26 @@ export interface components {
 			followUpHours?: boolean
 			/**
 			 * @description Timezone to use for followups, contact or location
+			 * @example contact
 			 * @enum {string}
 			 */
 			timezoneToUse?: 'contact' | 'business'
-			/** @description Working hours configuration for followups */
+			/**
+			 * @description Working hours configuration for followups
+			 * @example [
+			 *       {
+			 *         "dayOfTheWeek": 1,
+			 *         "intervals": [
+			 *           {
+			 *             "startHour": 9,
+			 *             "startMinute": 0,
+			 *             "endHour": 17,
+			 *             "endMinute": 0
+			 *           }
+			 *         ]
+			 *       }
+			 *     ]
+			 */
 			workingHours?: components['schemas']['WorkingHours'][]
 		}
 		humanHandOverDto: {
@@ -984,6 +1335,15 @@ export interface components {
 			 */
 			triggerCondition: string
 		}
+		InactivityTimeoutDto: {
+			/** @enum {string} */
+			unit: 'minutes' | 'hours'
+			/**
+			 * @description 5–1440 for minutes, 1–24 for hours (5 min – 24 h). Exact bound depends on `unit`.
+			 * @example 15
+			 */
+			value: number
+		}
 		Interval: {
 			/**
 			 * @description End hour (24-hour format)
@@ -1006,8 +1366,71 @@ export interface components {
 			 */
 			startMinute: number
 		}
+		KnowledgeBaseTriggerDto: {
+			/**
+			 * @description Unique trigger ID (UUID v4)
+			 * @example 550e8400-e29b-41d4-a716-446655440000
+			 */
+			id: string
+			/**
+			 * @description KB IDs assigned to this trigger (max 7 for "all", max 5 for "custom")
+			 * @example [
+			 *       "kb_001"
+			 *     ]
+			 */
+			knowledgeBaseIds: string[]
+			/**
+			 * @description "all" matches every query; "custom" is conditional
+			 * @enum {string}
+			 */
+			mode: 'all' | 'custom'
+			/**
+			 * @description Priority (lower number = higher priority). Custom-mode triggers must use unique values in 1-3; priority 4 is reserved for the all-mode fallback trigger.
+			 * @example 2
+			 */
+			priority: number
+			/**
+			 * @description Free-text condition (empty string for "all" mode, required for "custom")
+			 * @example When the customer asks about pricing or billing
+			 */
+			triggerCondition: string
+		}
+		OffHoursAutoReplyDto: {
+			/** @example false */
+			enabled: boolean
+			/** @example Thanks for reaching out! We're currently outside of business hours. */
+			message: string
+			notificationConfig?:
+				| components['schemas']['OffHoursNotificationConfigDto']
+				| null
+			/** @example false */
+			sendNotification?: boolean
+		}
+		OffHoursNotificationConfigDto: {
+			/** @example [] */
+			contactTags: string[]
+			emailNotification: components['schemas']['EmailNotificationRecipientsDto']
+		}
 		SearchEmployeeResponseDTO: {
-			/** @description List of agents matching the search criteria. */
+			/**
+			 * @description List of agents matching the search criteria.
+			 * @example [
+			 *       {
+			 *         "id": "emp_123",
+			 *         "name": "John Doe",
+			 *         "mode": "auto-pilot",
+			 *         "channels": [
+			 *           "SMS"
+			 *         ],
+			 *         "waitTime": 30,
+			 *         "waitTimeUnit": "seconds",
+			 *         "sleepEnabled": false,
+			 *         "actions": [],
+			 *         "isPrimary": false,
+			 *         "autoPilotMaxMessages": 25
+			 *       }
+			 *     ]
+			 */
 			agents: components['schemas']['EmployeeListItemDTO'][]
 			/**
 			 * @description Number of agents in the current response (filtered/paginated count).
@@ -1075,6 +1498,16 @@ export interface components {
 			 *     ]
 			 */
 			tags?: string[]
+		}
+		TimeSlotDto: {
+			/** @example 17 */
+			endHour: number
+			/** @example 0 */
+			endMinute: number
+			/** @example 9 */
+			startHour: number
+			/** @example 0 */
+			startMinute: number
 		}
 		transferBotDto: {
 			/**
@@ -1149,8 +1582,17 @@ export interface components {
 			statusCode?: number
 		}
 		updateActionResponseDTO: {
-			/** @description Updated action details */
-			data: components['schemas']['ActionDataDTO']
+			/**
+			 * @description Updated action details (classic action or customApi API Call action)
+			 * @example {
+			 *       "id": "actionId123",
+			 *       "name": "Trigger Workflow",
+			 *       "type": "triggerWorkflow"
+			 *     }
+			 */
+			data:
+				| components['schemas']['ActionDataDTO']
+				| components['schemas']['CustomApiActionDataDTO']
 			/**
 			 * @description Success status of the request
 			 * @example true
@@ -1181,6 +1623,7 @@ export interface components {
 			/**
 			 * @description Maximum number of messages in auto-pilot mode before requiring human intervention. (max: 100, min: 1)
 			 * @default 75
+			 * @example 75
 			 */
 			autoPilotMaxMessages: number
 			/**
@@ -1188,7 +1631,13 @@ export interface components {
 			 * @example Tech Corp
 			 */
 			businessName?: string
-			/** @description Channels the agent can use. */
+			/**
+			 * @description Channels the agent can use.
+			 * @example [
+			 *       "SMS",
+			 *       "Live_Chat"
+			 *     ]
+			 */
 			channels?: (
 				| 'IG'
 				| 'FB'
@@ -1196,7 +1645,10 @@ export interface components {
 				| 'WebChat'
 				| 'WhatsApp'
 				| 'Live_Chat'
+				| 'Email'
 			)[]
+			/** @description Complete agent prompt. When set and non-empty, used as the source of truth at generation time instead of personality, goal, and instructions. */
+			fullPrompt?: string
 			/**
 			 * @description The goal of the agent.
 			 * @example You are an AI assistant and you are helping customers with inquiries.
@@ -1212,10 +1664,17 @@ export interface components {
 			 * @example true
 			 */
 			isPrimary?: boolean
-			/** @description Array of knowledge base IDs associated with this agent. */
+			/**
+			 * @description Array of knowledge base IDs associated with this agent.
+			 * @example [
+			 *       "kb_abc123",
+			 *       "kb_def456"
+			 *     ]
+			 */
 			knowledgeBaseIds?: string[]
 			/**
 			 * @description Mode of operation for the agent, required if primary is enabled.
+			 * @example auto-pilot
 			 * @enum {string}
 			 */
 			mode?: 'off' | 'suggestive' | 'auto-pilot'
@@ -1264,6 +1723,7 @@ export interface components {
 			sleepTime?: number
 			/**
 			 * @description Unit of sleep time - HOURS, MINUTES, or SECONDS (required if sleepEnabled is true). Set to null for indefinite sleep.
+			 * @example hours
 			 * @enum {string}
 			 */
 			sleepTimeUnit?: 'hours' | 'minutes' | 'seconds'
@@ -1281,12 +1741,30 @@ export interface components {
 		}
 		UpdateFollowupSettingsDTO: {
 			/**
+			 * @description Array of action IDs to update followup settings for
 			 * @example [
 			 *       "edxcfghbnjkimd"
 			 *     ]
 			 */
 			actionIds: string[]
+			/**
+			 * @description Followup settings configuration to apply to the specified actions
+			 * @example {
+			 *       "dynamicChannelSwitching": true,
+			 *       "followUpHours": false,
+			 *       "timezoneToUse": "contact"
+			 *     }
+			 */
 			followupSettings: components['schemas']['FollowupSettings']
+		}
+		WeeklyScheduleDto: {
+			fri: components['schemas']['DayScheduleDto']
+			mon: components['schemas']['DayScheduleDto']
+			sat: components['schemas']['DayScheduleDto']
+			sun: components['schemas']['DayScheduleDto']
+			thu: components['schemas']['DayScheduleDto']
+			tue: components['schemas']['DayScheduleDto']
+			wed: components['schemas']['DayScheduleDto']
 		}
 		WorkingHours: {
 			/**
@@ -1294,8 +1772,138 @@ export interface components {
 			 * @example 1
 			 */
 			dayOfTheWeek: number
-			/** @description Time intervals for this day */
+			/**
+			 * @description Time intervals for this day
+			 * @example [
+			 *       {
+			 *         "startHour": 9,
+			 *         "startMinute": 0,
+			 *         "endHour": 17,
+			 *         "endMinute": 0
+			 *       }
+			 *     ]
+			 */
 			intervals?: components['schemas']['Interval'][]
+		}
+		WorkingHoursConfigDto: {
+			/**
+			 * @description Channels the gate applies to. Must be non-empty when enabled.
+			 * @example [
+			 *       "SMS",
+			 *       "WhatsApp"
+			 *     ]
+			 */
+			channels: (
+				| 'SMS'
+				| 'Email'
+				| 'WhatsApp'
+				| 'IG'
+				| 'FB'
+				| 'WebChat'
+				| 'Live_Chat'
+				| 'TIKTOK'
+			)[]
+			continueConversations: components['schemas']['ContinueConversationsDto']
+			/**
+			 * @description Master toggle for working hours.
+			 * @example false
+			 */
+			enabled: boolean
+			followUp: components['schemas']['WorkingHoursFollowUpMessageDto']
+			offHoursAutoReply: components['schemas']['OffHoursAutoReplyDto']
+			schedule: components['schemas']['WeeklyScheduleDto']
+			/** @enum {string} */
+			timezoneMode: 'contact' | 'business'
+		}
+		WorkingHoursConfigPayloadDto: {
+			/**
+			 * @description Channels the gate applies to. Must be non-empty when enabled.
+			 * @example [
+			 *       "SMS",
+			 *       "WhatsApp"
+			 *     ]
+			 */
+			channels: (
+				| 'SMS'
+				| 'Email'
+				| 'WhatsApp'
+				| 'IG'
+				| 'FB'
+				| 'WebChat'
+				| 'Live_Chat'
+				| 'TIKTOK'
+			)[]
+			continueConversations: components['schemas']['ContinueConversationsDto']
+			/**
+			 * Format: date-time
+			 * @description ISO-8601 creation time.
+			 */
+			createdAt?: string
+			/**
+			 * @description AI employee id this config belongs to.
+			 * @example wK36brxPYCOikC85FkbA
+			 */
+			employeeId: string
+			/**
+			 * @description Master toggle for working hours.
+			 * @example false
+			 */
+			enabled: boolean
+			followUp: components['schemas']['WorkingHoursFollowUpMessageDto']
+			offHoursAutoReply: components['schemas']['OffHoursAutoReplyDto']
+			schedule: components['schemas']['WeeklyScheduleDto']
+			/** @enum {string} */
+			timezoneMode: 'contact' | 'business'
+			/**
+			 * Format: date-time
+			 * @description ISO-8601 last-update time.
+			 */
+			updatedAt?: string
+		}
+		WorkingHoursConfigResponseDto: {
+			data: components['schemas']['WorkingHoursConfigPayloadDto']
+			/** @example true */
+			success: boolean
+		}
+		WorkingHoursConflictDto: {
+			/**
+			 * @description Error type
+			 * @example Conflict
+			 */
+			error: string
+			/**
+			 * @description Error message
+			 * @example Working hours configuration already exists for this employee
+			 */
+			message: string
+			/**
+			 * @description HTTP status code
+			 * @example 409
+			 */
+			statusCode: number
+		}
+		WorkingHoursFollowUpMessageDto: {
+			/** @example false */
+			enabled: boolean
+			/** @example Hi {{contact.name}}, we're here now and happy to help. */
+			message: string
+		}
+		WorkingHoursNotFoundDto: {
+			/**
+			 * @description Error type
+			 * @example Not Found
+			 */
+			error: string
+			/**
+			 * @description Error message
+			 * @example Working hours configuration not found
+			 */
+			message: string
+			/**
+			 * @description HTTP status code
+			 * @example 404
+			 */
+			statusCode: number
 		}
 	}
 	responses: never
@@ -1311,7 +1919,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1365,7 +1973,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Conversations AI agent id */
@@ -1418,7 +2026,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Conversations AI agent id */
@@ -1475,7 +2083,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Conversations AI agent id */
@@ -1523,14 +2131,68 @@ export interface operations {
 			}
 		}
 	}
+	'get-agent-actions': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/** @description The unique identifier of the AI agent */
+				agentId: string
+			}
+			cookie?: never
+		}
+		requestBody?: never
+		responses: {
+			/** @description Success */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['fetchActionsForEmployeeResponseDTO']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Unprocessable Entity */
+			422: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnprocessableDTO']
+				}
+			}
+		}
+	}
 	'create-action': {
 		parameters: {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1584,11 +2246,12 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description The unique identifier of the action ID Attached to the agent */
 				actionId: string
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1638,11 +2301,12 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description The unique identifier of the action ID Attached to the agent */
 				actionId: string
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1696,11 +2360,12 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description The unique identifier of the action ID Attached to the agent */
 				actionId: string
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1750,9 +2415,10 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1802,9 +2468,10 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
+				/** @description The unique identifier of the AI agent */
 				agentId: string
 			}
 			cookie?: never
@@ -1853,6 +2520,235 @@ export interface operations {
 			}
 		}
 	}
+	'get-agent-working-hours': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/** @description Conversations AI agent id */
+				agentId: string
+			}
+			cookie?: never
+		}
+		requestBody?: never
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursConfigResponseDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Not configured */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursNotFoundDto']
+				}
+			}
+		}
+	}
+	'update-agent-working-hours': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/** @description Conversations AI agent id */
+				agentId: string
+			}
+			cookie?: never
+		}
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['WorkingHoursConfigDto']
+			}
+		}
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursConfigResponseDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Not configured */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursNotFoundDto']
+				}
+			}
+			/** @description Unprocessable Entity */
+			422: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnprocessableDTO']
+				}
+			}
+		}
+	}
+	'create-agent-working-hours': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/** @description Conversations AI agent id */
+				agentId: string
+			}
+			cookie?: never
+		}
+		requestBody: {
+			content: {
+				'application/json': components['schemas']['WorkingHoursConfigDto']
+			}
+		}
+		responses: {
+			/** @description Successful response */
+			201: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursConfigResponseDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+			/** @description Already configured */
+			409: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WorkingHoursConflictDto']
+				}
+			}
+			/** @description Unprocessable Entity */
+			422: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnprocessableDTO']
+				}
+			}
+		}
+	}
+	'delete-agent-working-hours': {
+		parameters: {
+			query?: never
+			header: {
+				/** @description API Version */
+				Version: '2021-07-28'
+			}
+			path: {
+				/** @description Conversations AI agent id */
+				agentId: string
+			}
+			cookie?: never
+		}
+		requestBody?: never
+		responses: {
+			/** @description Successful response */
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['DeleteWorkingHoursResponseDto']
+				}
+			}
+			/** @description Bad Request */
+			400: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['BadRequestDTO']
+				}
+			}
+			/** @description Unauthorized */
+			401: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnauthorizedDTO']
+				}
+			}
+		}
+	}
 	'search-agent': {
 		parameters: {
 			query?: {
@@ -1865,7 +2761,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1915,11 +2811,12 @@ export interface operations {
 			query: {
 				/** @description Message Id */
 				messageId: string
+				/** @description Source of the AI message - conversation or workflow */
 				source: 'conversation' | 'workflow'
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never

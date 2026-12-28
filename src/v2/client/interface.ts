@@ -5,11 +5,13 @@ import type { paths as MarketplacePaths } from '../types/marketplace'
 import type { paths as EmailIsvPaths } from '../types/email-isv'
 import type { paths as SurveysPaths } from '../types/surveys'
 import type { paths as SaasApiPaths } from '../types/saas-api'
+import type { paths as CountdownTimerPaths } from '../types/countdown-timer'
 import type { paths as InvoicesPaths } from '../types/invoices'
 import type { paths as FormsPaths } from '../types/forms'
 import type { paths as CompaniesPaths } from '../types/companies'
 import type { paths as PaymentsPaths } from '../types/payments'
 import type { paths as ConversationsPaths } from '../types/conversations'
+import type { paths as ChatWidgetPaths } from '../types/chat-widget'
 import type { paths as ProductsPaths } from '../types/products'
 import type { paths as SocialMediaPostingPaths } from '../types/social-media-posting'
 import type { paths as StorePaths } from '../types/store'
@@ -18,6 +20,7 @@ import type { paths as BrandBoardsPaths } from '../types/brand-boards'
 import type { paths as SnapshotsPaths } from '../types/snapshots'
 import type { paths as EmailsPaths } from '../types/emails'
 import type { paths as ContactsPaths } from '../types/contacts'
+import type { paths as NotesPaths } from '../types/notes'
 import type { paths as LinksPaths } from '../types/links'
 import type { paths as UsersPaths } from '../types/users'
 import type { paths as AgentStudioPaths } from '../types/agent-studio'
@@ -38,7 +41,9 @@ import type { paths as ObjectsPaths } from '../types/objects'
 import type { paths as LocationsPaths } from '../types/locations'
 import type { paths as CustomMenusPaths } from '../types/custom-menus'
 import type { paths as AdManagerPaths } from '../types/ad-manager'
+import type { paths as FilesPaths } from '../types/files'
 import type { paths as AssociationsPaths } from '../types/associations'
+import type { paths as ProjectsPaths } from '../types/projects'
 import type { paths as CoursesPaths } from '../types/courses'
 import type { paths as BlogsPaths } from '../types/blogs'
 import type { paths as CalendarsPaths } from '../types/calendars'
@@ -62,6 +67,9 @@ export interface HighLevelClientInterface<
 	emailIsv: Client<EmailIsvPaths> | ClientWithAuth<EmailIsvPaths>
 	surveys: Client<SurveysPaths> | ClientWithAuth<SurveysPaths>
 	saasApi: Client<SaasApiPaths> | ClientWithAuth<SaasApiPaths>
+	countdownTimer:
+		| Client<CountdownTimerPaths>
+		| ClientWithAuth<CountdownTimerPaths>
 	invoices: Client<InvoicesPaths> | ClientWithAuth<InvoicesPaths>
 	forms: Client<FormsPaths> | ClientWithAuth<FormsPaths>
 	companies: Client<CompaniesPaths> | ClientWithAuth<CompaniesPaths>
@@ -69,6 +77,7 @@ export interface HighLevelClientInterface<
 	conversations:
 		| Client<ConversationsPaths>
 		| ClientWithAuth<ConversationsPaths>
+	chatWidget: Client<ChatWidgetPaths> | ClientWithAuth<ChatWidgetPaths>
 	products: Client<ProductsPaths> | ClientWithAuth<ProductsPaths>
 	socialMediaPosting:
 		| Client<SocialMediaPostingPaths>
@@ -79,6 +88,7 @@ export interface HighLevelClientInterface<
 	snapshots: Client<SnapshotsPaths> | ClientWithAuth<SnapshotsPaths>
 	emails: Client<EmailsPaths> | ClientWithAuth<EmailsPaths>
 	contacts: Client<ContactsPaths> | ClientWithAuth<ContactsPaths>
+	notes: Client<NotesPaths> | ClientWithAuth<NotesPaths>
 	links: Client<LinksPaths> | ClientWithAuth<LinksPaths>
 	users: Client<UsersPaths> | ClientWithAuth<UsersPaths>
 	agentStudio: Client<AgentStudioPaths> | ClientWithAuth<AgentStudioPaths>
@@ -107,7 +117,9 @@ export interface HighLevelClientInterface<
 	locations: Client<LocationsPaths> | ClientWithAuth<LocationsPaths>
 	customMenus: Client<CustomMenusPaths> | ClientWithAuth<CustomMenusPaths>
 	adManager: Client<AdManagerPaths> | ClientWithAuth<AdManagerPaths>
+	files: Client<FilesPaths> | ClientWithAuth<FilesPaths>
 	associations: Client<AssociationsPaths> | ClientWithAuth<AssociationsPaths>
+	projects: Client<ProjectsPaths> | ClientWithAuth<ProjectsPaths>
 	courses: Client<CoursesPaths> | ClientWithAuth<CoursesPaths>
 	blogs: Client<BlogsPaths> | ClientWithAuth<BlogsPaths>
 	calendars: Client<CalendarsPaths> | ClientWithAuth<CalendarsPaths>

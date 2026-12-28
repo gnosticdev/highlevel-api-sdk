@@ -8,6 +8,20 @@ export interface components {
 			/** @example 400 */
 			statusCode?: number
 		}
+		ForbiddenDTO: {
+			/** @example Forbidden */
+			error?: string
+			/** @example You do not have permission to access this resource */
+			message?: string
+			/** @example 403 */
+			statusCode?: number
+		}
+		NotFoundDTO: {
+			/** @example Conversation id, contact id, workflow id, or campaign id not given */
+			message?: string
+			/** @example 404 */
+			statusCode?: number
+		}
 		UnauthorizedDTO: {
 			/** @example Unauthorized */
 			error?: string

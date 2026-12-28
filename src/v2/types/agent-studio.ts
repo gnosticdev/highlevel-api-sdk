@@ -847,7 +847,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -909,7 +909,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -977,7 +977,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */
@@ -1051,7 +1051,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */
@@ -1123,7 +1123,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */
@@ -1199,7 +1199,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */
@@ -1280,7 +1280,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example v1a2b3c4d5e6f7g8h9i0 */
@@ -1356,7 +1356,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example v1a2b3c4d5e6f7g8h9i0 */
@@ -1436,7 +1436,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1500,7 +1500,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */
@@ -1572,7 +1572,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @example p1q2r3s4t5u6v7w8x9y0z1a2 */

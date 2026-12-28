@@ -103,24 +103,58 @@ export interface components {
 			statusCode?: number
 		}
 		CreateUserDto: {
-			/** @example ve9EPM428h8vShlRW1KT */
+			/**
+			 * @description Company/Agency ID to associate the user with
+			 * @example ve9EPM428h8vShlRW1KT
+			 */
 			companyId: string
-			/** @example john@deo.com */
+			/**
+			 * @description Email address of the user (used for login)
+			 * @example john@deo.com
+			 */
 			email: string
-			/** @example John */
+			/**
+			 * @description First name of the user
+			 * @example John
+			 */
 			firstName: string
-			/** @example Deo */
+			/**
+			 * @description Last name of the user
+			 * @example Deo
+			 */
 			lastName: string
 			/**
+			 * @description List of location IDs to assign to the user
 			 * @example [
 			 *       "C2QujeCh8ZnC7al2InWR"
 			 *     ]
 			 */
 			locationIds: string[]
-			/** @example ******* */
+			/**
+			 * @description Password for the user account. All passwords will be required to meet the following criteria:
+			 *
+			 *     - Minimum 12 characters
+			 *     - At least one uppercase letter (A–Z)
+			 *     - At least one lowercase letter (a–z)
+			 *     - At least one number (0–9)
+			 *     - At least one special character (e.g., !, @, #, $)
+			 * @example ************
+			 */
 			password: string
+			/**
+			 * @description User permissions controlling access to various features
+			 * @example {
+			 *       "campaignsEnabled": true,
+			 *       "campaignsReadOnly": false,
+			 *       "contactsEnabled": true,
+			 *       "workflowsEnabled": true
+			 *     }
+			 */
 			permissions?: components['schemas']['PermissionsDto']
-			/** @example +18832327657 */
+			/**
+			 * @description Phone number of the user in E.164 format
+			 * @example +18832327657
+			 */
 			phone?: string
 			/**
 			 * @description Platform language preference for the user
@@ -141,9 +175,15 @@ export interface components {
 				| 'da'
 				| 'fi'
 				| 'no'
-			/** @example https://img.png */
+			/**
+			 * @description URL of the user profile photo
+			 * @example https://img.png
+			 */
 			profilePhoto?: string
-			/** @example admin */
+			/**
+			 * @description User role within the account (admin or user)
+			 * @example admin
+			 */
 			role: string
 			/**
 			 * @description Scopes allowed for users. Only scopes that have been passed will be enabled. Note:- If passed empty all the scopes will be get disabled
@@ -174,6 +214,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -228,6 +269,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -334,6 +377,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -372,6 +417,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -426,6 +472,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -532,6 +580,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -551,13 +601,23 @@ export interface components {
 			twilioPhone?: {
 				[key: string]: string
 			}
-			/** @example account */
+			/**
+			 * @description User account type (account for sub-account users, agency for agency-level users)
+			 * @example account
+			 */
 			type: string
 		}
 		DeleteUserSuccessfulResponseDto: {
-			/** @example Queued deleting user with e-mail john@deo.com and name John Deo. Will take effect in a few minutes. */
+			/**
+			 * @description Message describing the result of the deletion request
+			 * @example Queued deleting user with e-mail john@deo.com and name John Deo. Will take effect in a few minutes.
+			 */
 			message?: string
-			/** @example true */
+			/**
+			 * @deprecated
+			 * @description Indicates whether the user deletion was queued successfully. Deprecated: use `succeeded` (v3+)
+			 * @example true
+			 */
 			succeded?: boolean
 		}
 		FilterByEmailDto: {
@@ -600,191 +660,229 @@ export interface components {
 		}
 		PermissionsDto: {
 			/**
+			 * @description Whether AdWords reporting is enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			adwordsReportingEnabled: boolean
 			/**
+			 * @description Whether the affiliate manager is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			affiliateManagerEnabled: boolean
 			/**
+			 * @description Whether agent reporting is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			agentReportingEnabled: boolean
 			/**
+			 * @description Whether appointments are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			appointmentsEnabled: boolean
 			/**
+			 * @description Whether the user can only access data assigned to them
 			 * @default false
 			 * @example false
 			 */
 			assignedDataOnly: boolean
 			/**
+			 * @description Whether attributions reporting is enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			attributionsReportingEnabled: boolean
 			/**
+			 * @description Whether blogging is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			bloggingEnabled: boolean
 			/**
+			 * @description Whether the bot service is enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			botService: boolean
 			/**
+			 * @description Whether bulk requests are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			bulkRequestsEnabled: boolean
 			/**
+			 * @description Whether campaigns are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			campaignsEnabled: boolean
 			/**
+			 * @description Whether campaigns are in read-only mode for this user
 			 * @default false
 			 * @example false
 			 */
 			campaignsReadOnly: boolean
 			/**
+			 * @description Whether cancelling subscriptions is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			cancelSubscriptionEnabled: boolean
 			/**
+			 * @description Whether communities are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			communitiesEnabled: boolean
 			/**
+			 * @description Whether contacts are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			contactsEnabled: boolean
 			/**
+			 * @description Whether Content AI is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			contentAiEnabled: boolean
 			/**
+			 * @description Whether conversations are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			conversationsEnabled: boolean
 			/**
+			 * @description Whether dashboard statistics are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			dashboardStatsEnabled: boolean
 			/**
+			 * @description Whether exporting payments is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			exportPaymentsEnabled: boolean
 			/**
+			 * @description Whether Facebook Ads reporting is enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			facebookAdsReportingEnabled: boolean
 			/**
+			 * @description Whether funnels are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			funnelsEnabled: boolean
 			/**
+			 * @description Whether invoices are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			invoiceEnabled: boolean
 			/**
+			 * @description Whether lead value features are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			leadValueEnabled: boolean
 			/**
+			 * @description Whether marketing features are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			marketingEnabled: boolean
 			/**
+			 * @description Whether membership features are enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			membershipEnabled: boolean
 			/**
+			 * @description Whether online listings are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			onlineListingsEnabled: boolean
 			/**
+			 * @description Whether opportunities are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			opportunitiesEnabled: boolean
 			/**
+			 * @description Whether payments are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			paymentsEnabled: boolean
 			/**
+			 * @description Whether phone calls are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			phoneCallEnabled: boolean
 			/**
+			 * @description Whether recording payments is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			recordPaymentEnabled: boolean
 			/**
+			 * @description Whether refunds are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			refundsEnabled: boolean
 			/**
+			 * @description Whether reviews are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			reviewsEnabled: boolean
 			/**
+			 * @description Whether settings are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			settingsEnabled: boolean
 			/**
+			 * @description Whether the social planner is enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			socialPlanner: boolean
 			/**
+			 * @description Whether tags are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			tagsEnabled: boolean
 			/**
+			 * @description Whether triggers are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			triggersEnabled: boolean
 			/**
+			 * @description Whether websites are enabled for this user
 			 * @default false
 			 * @example false
 			 */
 			websitesEnabled: boolean
 			/**
+			 * @description Whether workflows are enabled for this user
 			 * @default true
 			 * @example true
 			 */
 			workflowsEnabled: boolean
 			/**
+			 * @description Whether workflows are in read-only mode for this user
 			 * @default false
 			 * @example true
 			 */
@@ -792,21 +890,45 @@ export interface components {
 		}
 		RoleSchema: {
 			/**
+			 * @description List of location IDs the user has access to
 			 * @example [
 			 *       "ve9EPM428h8vShlRW1KT"
 			 *     ]
 			 */
 			locationIds?: string[]
-			/** @example true */
+			/**
+			 * @description Whether the user is restricted to specific sub-accounts only
+			 * @example true
+			 */
 			restrictSubAccount?: boolean
-			/** @example admin */
+			/**
+			 * @description User role within the account (admin or user)
+			 * @example admin
+			 */
 			role?: string
-			/** @example account */
+			/**
+			 * @description User account type (account for sub-account users, agency for agency-level users)
+			 * @example account
+			 */
 			type?: string
 		}
 		SearchUserSuccessfulResponseDto: {
-			/** @example 1231 */
+			/**
+			 * @description Total number of users matching the search criteria
+			 * @example 1231
+			 */
 			count?: number
+			/**
+			 * @description List of users matching the search criteria
+			 * @example [
+			 *       {
+			 *         "id": "0IHuJvc2ofPAAA8GzTRi",
+			 *         "firstName": "John",
+			 *         "lastName": "Deo",
+			 *         "email": "john@deo.com"
+			 *       }
+			 *     ]
+			 */
 			users?: components['schemas']['UserSchema'][]
 		}
 		UnauthorizedDTO: {
@@ -841,20 +963,48 @@ export interface components {
 			 * @example john@deo.com
 			 */
 			email?: string
-			/** @example John */
+			/**
+			 * @description First name of the user
+			 * @example John
+			 */
 			firstName?: string
-			/** @example Deo */
+			/**
+			 * @description Last name of the user
+			 * @example Deo
+			 */
 			lastName?: string
 			/**
+			 * @description List of sub-account location IDs the user should have access to
 			 * @example [
 			 *       "C2QujeCh8ZnC7al2InWR"
 			 *     ]
 			 */
 			locationIds?: string[]
-			/** @example ******* */
+			/**
+			 * @description New password for the user account. All passwords will be required to meet the following criteria:
+			 *
+			 *     - Minimum 12 characters
+			 *     - At least one uppercase letter (A–Z)
+			 *     - At least one lowercase letter (a–z)
+			 *     - At least one number (0–9)
+			 *     - At least one special character (e.g., !, @, #, $)
+			 * @example ************
+			 */
 			password?: string
+			/**
+			 * @description User permissions controlling access to various features
+			 * @example {
+			 *       "campaignsEnabled": true,
+			 *       "campaignsReadOnly": false,
+			 *       "contactsEnabled": true,
+			 *       "workflowsEnabled": true
+			 *     }
+			 */
 			permissions?: components['schemas']['PermissionsDto']
-			/** @example +18832327657 */
+			/**
+			 * @description Phone number of the user in E.164 format
+			 * @example +18832327657
+			 */
 			phone?: string
 			/**
 			 * @description Platform language preference for the user
@@ -875,9 +1025,15 @@ export interface components {
 				| 'da'
 				| 'fi'
 				| 'no'
-			/** @example https://img.png */
+			/**
+			 * @description URL of the user profile photo
+			 * @example https://img.png
+			 */
 			profilePhoto?: string
-			/** @example admin */
+			/**
+			 * @description User role within the account (admin or user)
+			 * @example admin
+			 */
 			role?: string
 			/**
 			 * @description Scopes allowed for users. Only scopes that have been passed will be enabled. If passed empty all the scopes will be get disabled
@@ -908,6 +1064,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -962,6 +1119,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -1068,6 +1227,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -1106,6 +1267,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -1160,6 +1322,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -1266,6 +1430,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -1285,21 +1451,42 @@ export interface components {
 			twilioPhone?: {
 				[key: string]: string
 			}
-			/** @example account */
+			/**
+			 * @description User account type (account for sub-account users, agency for agency-level users)
+			 * @example account
+			 */
 			type?: string
 		}
 		UserSchema: {
-			/** @example false */
+			/**
+			 * @description Whether the user has been deleted
+			 * @example false
+			 */
 			deleted?: boolean
-			/** @example john@deo.com */
+			/**
+			 * @description Email address of the user
+			 * @example john@deo.com
+			 */
 			email?: string
-			/** @example  */
+			/**
+			 * @description Phone extension of the user
+			 * @example
+			 */
 			extension?: string
-			/** @example John */
+			/**
+			 * @description First name of the user
+			 * @example John
+			 */
 			firstName?: string
-			/** @example 0IHuJvc2ofPAAA8GzTRi */
+			/**
+			 * @description Unique identifier of the user
+			 * @example 0IHuJvc2ofPAAA8GzTRi
+			 */
 			id?: string
-			/** @example Deo */
+			/**
+			 * @description Last name of the user
+			 * @example Deo
+			 */
 			lastName?: string
 			/**
 			 * @description LC Phone Inbound Phone Numbers
@@ -1308,10 +1495,25 @@ export interface components {
 			 *     }
 			 */
 			lcPhone?: Record<string, never>
-			/** @example John Deo */
+			/**
+			 * @description Full name of the user
+			 * @example John Deo
+			 */
 			name?: string
+			/**
+			 * @description User permissions controlling access to various features
+			 * @example {
+			 *       "campaignsEnabled": true,
+			 *       "campaignsReadOnly": false,
+			 *       "contactsEnabled": true,
+			 *       "workflowsEnabled": true
+			 *     }
+			 */
 			permissions?: components['schemas']['PermissionsDto']
-			/** @example +1 808-868-8888 */
+			/**
+			 * @description Phone number of the user
+			 * @example +1 808-868-8888
+			 */
 			phone?: string
 			/**
 			 * @description Platform language preference for the user
@@ -1332,8 +1534,25 @@ export interface components {
 				| 'da'
 				| 'fi'
 				| 'no'
+			/**
+			 * @description Role and access configuration for the user
+			 * @example {
+			 *       "type": "account",
+			 *       "role": "admin",
+			 *       "locationIds": [
+			 *         "ve9EPM428h8vShlRW1KT"
+			 *       ]
+			 *     }
+			 */
 			roles?: components['schemas']['RoleSchema']
-			/** @enum {string} */
+			/**
+			 * @description List of OAuth scopes granted to this user
+			 * @example [
+			 *       "contacts.write",
+			 *       "campaigns.readonly"
+			 *     ]
+			 * @enum {string}
+			 */
 			scopes?:
 				| 'campaigns.readonly'
 				| 'campaigns.write'
@@ -1356,6 +1575,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -1410,6 +1630,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -1516,6 +1738,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -1526,15 +1750,30 @@ export interface components {
 				| 'audit-logs.export'
 		}
 		UserSuccessfulResponseDto: {
-			/** @example john@deo.com */
+			/**
+			 * @description Email address of the user
+			 * @example john@deo.com
+			 */
 			email?: string
-			/** @example  */
+			/**
+			 * @description Phone extension of the user
+			 * @example
+			 */
 			extension?: string
-			/** @example John */
+			/**
+			 * @description First name of the user
+			 * @example John
+			 */
 			firstName?: string
-			/** @example 0IHuJvc2ofPAAA8GzTRi */
+			/**
+			 * @description Unique identifier of the user
+			 * @example 0IHuJvc2ofPAAA8GzTRi
+			 */
 			id?: string
-			/** @example Deo */
+			/**
+			 * @description Last name of the user
+			 * @example Deo
+			 */
 			lastName?: string
 			/**
 			 * @description LC Phone Inbound Phone Numbers
@@ -1543,10 +1782,25 @@ export interface components {
 			 *     }
 			 */
 			lcPhone?: Record<string, never>
-			/** @example John Deo */
+			/**
+			 * @description Full name of the user
+			 * @example John Deo
+			 */
 			name?: string
+			/**
+			 * @description User permissions controlling access to various features
+			 * @example {
+			 *       "campaignsEnabled": true,
+			 *       "campaignsReadOnly": false,
+			 *       "contactsEnabled": true,
+			 *       "workflowsEnabled": true
+			 *     }
+			 */
 			permissions?: components['schemas']['PermissionsDto']
-			/** @example +1 808-868-8888 */
+			/**
+			 * @description Phone number of the user
+			 * @example +1 808-868-8888
+			 */
 			phone?: string
 			/**
 			 * @description Platform language preference for the user
@@ -1567,8 +1821,25 @@ export interface components {
 				| 'da'
 				| 'fi'
 				| 'no'
+			/**
+			 * @description Role and access configuration for the user
+			 * @example {
+			 *       "type": "account",
+			 *       "role": "admin",
+			 *       "locationIds": [
+			 *         "ve9EPM428h8vShlRW1KT"
+			 *       ]
+			 *     }
+			 */
 			roles?: components['schemas']['RoleSchema']
-			/** @enum {string} */
+			/**
+			 * @description List of OAuth scopes granted to this user
+			 * @example [
+			 *       "contacts.write",
+			 *       "campaigns.readonly"
+			 *     ]
+			 * @enum {string}
+			 */
 			scopes?:
 				| 'campaigns.readonly'
 				| 'campaigns.write'
@@ -1591,6 +1862,7 @@ export interface components {
 				| 'opportunities.write'
 				| 'opportunities/leadValue.readonly'
 				| 'opportunities/bulkActions.write'
+				| 'pipelines.create'
 				| 'reporting/phone.readonly'
 				| 'reporting/adwords.readonly'
 				| 'reporting/facebookAds.readonly'
@@ -1645,6 +1917,8 @@ export interface components {
 				| 'conversations/message.readonly'
 				| 'conversations/message.write'
 				| 'contentAI.write'
+				| 'ai-studio.readonly'
+				| 'ai-studio.write'
 				| 'dashboard/stats.readonly'
 				| 'locations/tags.write'
 				| 'locations/tags.readonly'
@@ -1751,6 +2025,8 @@ export interface components {
 				| 'text-ai-agents-dashboard.readonly'
 				| 'locations.create'
 				| 'locations.delete'
+				| 'askai.write'
+				| 'copilot.readonly'
 				| 'locations.export.list'
 				| 'locations.features-limits.manage'
 				| 'locations.pause-resume'
@@ -2028,6 +2304,7 @@ export interface operations {
 			query: {
 				/** @description Company ID in which the search needs to be performed */
 				companyId: string
+				/** @description Filter users by whether 2-way sync is enabled */
 				enabled2waySync?: boolean
 				/** @description List of User IDs to be filtered in the search */
 				ids?: string

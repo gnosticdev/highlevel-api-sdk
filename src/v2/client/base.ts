@@ -15,15 +15,18 @@ import type { paths as BrandBoardsPaths } from '../types/brand-boards'
 import type { paths as BusinessesPaths } from '../types/businesses'
 import type { paths as CalendarsPaths } from '../types/calendars'
 import type { paths as CampaignsPaths } from '../types/campaigns'
+import type { paths as ChatWidgetPaths } from '../types/chat-widget'
 import type { paths as CompaniesPaths } from '../types/companies'
 import type { paths as ContactsPaths } from '../types/contacts'
 import type { paths as ConversationAiPaths } from '../types/conversation-ai'
 import type { paths as ConversationsPaths } from '../types/conversations'
+import type { paths as CountdownTimerPaths } from '../types/countdown-timer'
 import type { paths as CoursesPaths } from '../types/courses'
 import type { paths as CustomFieldsPaths } from '../types/custom-fields'
 import type { paths as CustomMenusPaths } from '../types/custom-menus'
 import type { paths as EmailIsvPaths } from '../types/email-isv'
 import type { paths as EmailsPaths } from '../types/emails'
+import type { paths as FilesPaths } from '../types/files'
 import type { paths as FormsPaths } from '../types/forms'
 import type { paths as FunnelsPaths } from '../types/funnels'
 import type { paths as InvoicesPaths } from '../types/invoices'
@@ -32,11 +35,13 @@ import type { paths as LinksPaths } from '../types/links'
 import type { paths as LocationsPaths } from '../types/locations'
 import type { paths as MarketplacePaths } from '../types/marketplace'
 import type { paths as MediasPaths } from '../types/medias'
+import type { paths as NotesPaths } from '../types/notes'
 import type { paths as ObjectsPaths } from '../types/objects'
 import type { paths as OpportunitiesPaths } from '../types/opportunities'
 import type { paths as PaymentsPaths } from '../types/payments'
 import type { paths as PhoneSystemPaths } from '../types/phone-system'
 import type { paths as ProductsPaths } from '../types/products'
+import type { paths as ProjectsPaths } from '../types/projects'
 import type { paths as ProposalsPaths } from '../types/proposals'
 import type { paths as SaasApiPaths } from '../types/saas-api'
 import type { paths as SnapshotsPaths } from '../types/snapshots'
@@ -78,15 +83,18 @@ export class BaseHighLevelClient<
 	businesses: ClientForAuth<BusinessesPaths, TWithAuth>
 	calendars: ClientForAuth<CalendarsPaths, TWithAuth>
 	campaigns: ClientForAuth<CampaignsPaths, TWithAuth>
+	chatWidget: ClientForAuth<ChatWidgetPaths, TWithAuth>
 	companies: ClientForAuth<CompaniesPaths, TWithAuth>
 	contacts: ClientForAuth<ContactsPaths, TWithAuth>
 	conversationAi: ClientForAuth<ConversationAiPaths, TWithAuth>
 	conversations: ClientForAuth<ConversationsPaths, TWithAuth>
+	countdownTimer: ClientForAuth<CountdownTimerPaths, TWithAuth>
 	courses: ClientForAuth<CoursesPaths, TWithAuth>
 	customFields: ClientForAuth<CustomFieldsPaths, TWithAuth>
 	customMenus: ClientForAuth<CustomMenusPaths, TWithAuth>
 	emailIsv: ClientForAuth<EmailIsvPaths, TWithAuth>
 	emails: ClientForAuth<EmailsPaths, TWithAuth>
+	files: ClientForAuth<FilesPaths, TWithAuth>
 	forms: ClientForAuth<FormsPaths, TWithAuth>
 	funnels: ClientForAuth<FunnelsPaths, TWithAuth>
 	invoices: ClientForAuth<InvoicesPaths, TWithAuth>
@@ -95,11 +103,13 @@ export class BaseHighLevelClient<
 	locations: ClientForAuth<LocationsPaths, TWithAuth>
 	marketplace: ClientForAuth<MarketplacePaths, TWithAuth>
 	medias: ClientForAuth<MediasPaths, TWithAuth>
+	notes: ClientForAuth<NotesPaths, TWithAuth>
 	objects: ClientForAuth<ObjectsPaths, TWithAuth>
 	opportunities: ClientForAuth<OpportunitiesPaths, TWithAuth>
 	payments: ClientForAuth<PaymentsPaths, TWithAuth>
 	phoneSystem: ClientForAuth<PhoneSystemPaths, TWithAuth>
 	products: ClientForAuth<ProductsPaths, TWithAuth>
+	projects: ClientForAuth<ProjectsPaths, TWithAuth>
 	proposals: ClientForAuth<ProposalsPaths, TWithAuth>
 	saasApi: ClientForAuth<SaasApiPaths, TWithAuth>
 	snapshots: ClientForAuth<SnapshotsPaths, TWithAuth>
@@ -230,6 +240,16 @@ export class BaseHighLevelClient<
 			TWithAuth
 		>
 		/**
+		 * chatWidget client implementation.
+		 */
+		this.chatWidget = createClientMaybeAuth<
+			ChatWidgetPaths,
+			AUTH_HEADERS | undefined
+		>(authHeaders, this._clientConfig) as ClientForAuth<
+			ChatWidgetPaths,
+			TWithAuth
+		>
+		/**
 		 * companies client implementation.
 		 */
 		this.companies = createClientMaybeAuth<
@@ -267,6 +287,16 @@ export class BaseHighLevelClient<
 			AUTH_HEADERS | undefined
 		>(authHeaders, this._clientConfig) as ClientForAuth<
 			ConversationsPaths,
+			TWithAuth
+		>
+		/**
+		 * countdownTimer client implementation.
+		 */
+		this.countdownTimer = createClientMaybeAuth<
+			CountdownTimerPaths,
+			AUTH_HEADERS | undefined
+		>(authHeaders, this._clientConfig) as ClientForAuth<
+			CountdownTimerPaths,
 			TWithAuth
 		>
 		/**
@@ -317,6 +347,16 @@ export class BaseHighLevelClient<
 			AUTH_HEADERS | undefined
 		>(authHeaders, this._clientConfig) as ClientForAuth<
 			EmailsPaths,
+			TWithAuth
+		>
+		/**
+		 * files client implementation.
+		 */
+		this.files = createClientMaybeAuth<
+			FilesPaths,
+			AUTH_HEADERS | undefined
+		>(authHeaders, this._clientConfig) as ClientForAuth<
+			FilesPaths,
 			TWithAuth
 		>
 		/**
@@ -400,6 +440,16 @@ export class BaseHighLevelClient<
 			TWithAuth
 		>
 		/**
+		 * notes client implementation.
+		 */
+		this.notes = createClientMaybeAuth<
+			NotesPaths,
+			AUTH_HEADERS | undefined
+		>(authHeaders, this._clientConfig) as ClientForAuth<
+			NotesPaths,
+			TWithAuth
+		>
+		/**
 		 * objects client implementation.
 		 */
 		this.objects = createClientMaybeAuth<
@@ -447,6 +497,16 @@ export class BaseHighLevelClient<
 			AUTH_HEADERS | undefined
 		>(authHeaders, this._clientConfig) as ClientForAuth<
 			ProductsPaths,
+			TWithAuth
+		>
+		/**
+		 * projects client implementation.
+		 */
+		this.projects = createClientMaybeAuth<
+			ProjectsPaths,
+			AUTH_HEADERS | undefined
+		>(authHeaders, this._clientConfig) as ClientForAuth<
+			ProjectsPaths,
 			TWithAuth
 		>
 		/**

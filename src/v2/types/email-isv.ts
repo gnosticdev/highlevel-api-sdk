@@ -53,6 +53,7 @@ export interface components {
 			 */
 			address: string
 			/**
+			 * @deprecated
 			 * @description Lead Connector email verification recomendation
 			 * @example {
 			 *       "isEmailValid": false
@@ -86,6 +87,7 @@ export interface components {
 		}
 		LeadConnectorRecomandationDto: {
 			/**
+			 * @deprecated
 			 * @description Email verification status
 			 * @example false
 			 */
@@ -136,14 +138,14 @@ export interface operations {
 	'verify-email': {
 		parameters: {
 			query: {
-				/**
-				 * @description Location Id, The email verification charges will be deducted from this location (if rebilling is enabled) / company wallet
-				 * @example 5DP4iH6HLkQsiKESj6rh
-				 */
+				/** @description Location Id, The email verification charges will be deducted from this location (if rebilling is enabled) / company wallet */
 				locationId: string
 			}
 			header: {
-				/** @description API Version */
+				/**
+				 * @description API Version
+				 * @example 2021-07-28
+				 */
 				Version: '2021-07-28'
 			}
 			path?: never

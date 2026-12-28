@@ -31,7 +31,7 @@ export interface components {
 			visibility: components['schemas']['visibility']
 		}
 		/** @enum {string} */
-		contentType: 'video' | 'assignment' | 'quiz'
+		contentType: 'video' | 'assignment' | 'quiz' | 'funnel'
 		InstructorDetails: {
 			description: string
 			name: string
@@ -57,10 +57,20 @@ export interface components {
 			instructorDetails?: components['schemas']['InstructorDetails']
 			title: string
 		}
+		ProductSkeletonResponseDTO: {
+			id: string
+			title: string
+			url: string
+		}
 		PublicExporterPayload: {
 			locationId: string
 			products: components['schemas']['ProductInterface'][]
 			userId?: string
+		}
+		PublicExporterResponseDTO: {
+			message: string
+			note?: string
+			processingCourses?: components['schemas']['ProductSkeletonResponseDTO'][]
 		}
 		SubCategoryInterface: {
 			posts?: components['schemas']['PostInterface'][]
@@ -137,10 +147,7 @@ export interface operations {
 	'import-courses': {
 		parameters: {
 			query?: never
-			header: {
-				/** @description API Version */
-				Version: '2021-07-28'
-			}
+			header?: never
 			path?: never
 			cookie?: never
 		}
@@ -150,11 +157,14 @@ export interface operations {
 			}
 		}
 		responses: {
-			201: {
+			/** @description Response */
+			default: {
 				headers: {
 					[name: string]: unknown
 				}
-				content?: never
+				content: {
+					'application/json': components['schemas']['PublicExporterResponseDTO']
+				}
 			}
 		}
 	}

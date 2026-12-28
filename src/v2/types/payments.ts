@@ -560,6 +560,20 @@ export interface components {
 			 */
 			name: string
 			/**
+			 * @description Price Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			priceIds?: string[]
+			/**
+			 * @description Product Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			productIds?: string[]
+			/**
 			 * @description Date when the coupon becomes active
 			 * @example 2025-04-30T18:30:00.000Z
 			 */
@@ -585,6 +599,13 @@ export interface components {
 			 * @example q0m15dTLGeiGOXG123123
 			 */
 			userId?: string
+			/**
+			 * @description Variant Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			variantIds?: string[]
 		}
 		CreateCouponParams: {
 			/**
@@ -654,6 +675,13 @@ export interface components {
 			 */
 			name: string
 			/**
+			 * @description Price Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			priceIds?: string[]
+			/**
 			 * @description Product Ids
 			 * @example [
 			 *       "6241712be68f7a98102ba272"
@@ -670,6 +698,13 @@ export interface components {
 			 * @example 10
 			 */
 			usageLimit?: number
+			/**
+			 * @description Variant Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			variantIds?: string[]
 		}
 		CreateCouponResponseDto: {
 			/**
@@ -2638,6 +2673,13 @@ export interface components {
 			 */
 			name: string
 			/**
+			 * @description Price Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			priceIds?: string[]
+			/**
 			 * @description Product Ids
 			 * @example [
 			 *       "6241712be68f7a98102ba272"
@@ -2654,6 +2696,13 @@ export interface components {
 			 * @example 10
 			 */
 			usageLimit?: number
+			/**
+			 * @description Variant Ids
+			 * @example [
+			 *       "6241712be68f7a98102ba272"
+			 *     ]
+			 */
+			variantIds?: string[]
 		}
 		UpdateCustomProviderCapabilitiesDto: {
 			/**

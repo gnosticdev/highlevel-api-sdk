@@ -11,28 +11,11 @@ export interface paths {
 		/**
 		 * Create Custom Field
 		 * @description <div>
-		 *                       <p> Create Custom Field </p>
-		 *                       <div>
-		 *                         <span style= "display: inline-block;
-		 *                                     width: 25px; height: 25px;
-		 *                                     background-color: yellow;
-		 *                                     color: black;
-		 *                                     font-weight: bold;
-		 *                                     font-size: 24px;
-		 *                                     text-align: center;
-		 *                                     line-height: 22px;
-		 *                                     border: 2px solid black;
-		 *                                     border-radius: 10%;
-		 *                                     margin-right: 10px;">
-		 *                                     !
-		 *                           </span>
-		 *                           <span>
-		 *                             <strong>
-		 *                             Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *                             </strong>
-		 *                           </span>
-		 *                       </div>
-		 *                     </div>
+		 *     <p> Create Custom Field </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		post: operations['create-custom-field']
 		delete?: never
@@ -51,83 +34,32 @@ export interface paths {
 		/**
 		 * Get Custom Field / Folder By Id
 		 * @description <div>
-		 *                       <p> Get Custom Field / Folder By Id.</p>
-		 *                       <div>
-		 *                         <span style= "display: inline-block;
-		 *                                     width: 25px; height: 25px;
-		 *                                     background-color: yellow;
-		 *                                     color: black;
-		 *                                     font-weight: bold;
-		 *                                     font-size: 24px;
-		 *                                     text-align: center;
-		 *                                     line-height: 22px;
-		 *                                     border: 2px solid black;
-		 *                                     border-radius: 10%;
-		 *                                     margin-right: 10px;">
-		 *                                     !
-		 *                           </span>
-		 *                           <span>
-		 *                             <strong>
-		 *                             Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *                             </strong>
-		 *                           </span>
-		 *                       </div>
-		 *                     </div>
+		 *     <p> Get Custom Field / Folder By Id.</p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		get: operations['get-custom-field-by-id']
 		/**
 		 * Update Custom Field By Id
 		 * @description <div>
-		 *         <p> Update Custom Field By Id </p>
-		 *         <div>
-		 *           <span style= "display: inline-block;
-		 *                       width: 25px; height: 25px;
-		 *                       background-color: yellow;
-		 *                       color: black;
-		 *                       font-weight: bold;
-		 *                       font-size: 24px;
-		 *                       text-align: center;
-		 *                       line-height: 22px;
-		 *                       border: 2px solid black;
-		 *                       border-radius: 10%;
-		 *                       margin-right: 10px;">
-		 *                       !
-		 *             </span>
-		 *             <span>
-		 *               <strong>
-		 *               Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *               </strong>
-		 *             </span>
-		 *         </div>
-		 *       </div>
+		 *      <p> Update Custom Field By Id </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		put: operations['update-custom-field']
 		post?: never
 		/**
 		 * Delete Custom Field By Id
 		 * @description <div>
-		 *         <p> Delete Custom Field By Id </p>
-		 *         <div>
-		 *           <span style= "display: inline-block;
-		 *                       width: 25px; height: 25px;
-		 *                       background-color: yellow;
-		 *                       color: black;
-		 *                       font-weight: bold;
-		 *                       font-size: 24px;
-		 *                       text-align: center;
-		 *                       line-height: 22px;
-		 *                       border: 2px solid black;
-		 *                       border-radius: 10%;
-		 *                       margin-right: 10px;">
-		 *                       !
-		 *             </span>
-		 *             <span>
-		 *               <strong>
-		 *               Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *               </strong>
-		 *             </span>
-		 *         </div>
-		 *       </div>
+		 *      <p> Delete Custom Field By Id </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		delete: operations['delete-custom-field']
 		options?: never
@@ -147,28 +79,11 @@ export interface paths {
 		/**
 		 * Create Custom Field Folder
 		 * @description <div>
-		 *         <p> Create Custom Field Folder </p>
-		 *         <div>
-		 *           <span style= "display: inline-block;
-		 *                       width: 25px; height: 25px;
-		 *                       background-color: yellow;
-		 *                       color: black;
-		 *                       font-weight: bold;
-		 *                       font-size: 24px;
-		 *                       text-align: center;
-		 *                       line-height: 22px;
-		 *                       border: 2px solid black;
-		 *                       border-radius: 10%;
-		 *                       margin-right: 10px;">
-		 *                       !
-		 *             </span>
-		 *             <span>
-		 *               <strong>
-		 *               Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *               </strong>
-		 *             </span>
-		 *         </div>
-		 *       </div>
+		 *      <p> Create Custom Field Folder </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		post: operations['create-custom-field-folder']
 		delete?: never
@@ -188,56 +103,22 @@ export interface paths {
 		/**
 		 * Update Custom Field Folder Name
 		 * @description <div>
-		 *         <p> Create Custom Field Folder </p>
-		 *         <div>
-		 *           <span style= "display: inline-block;
-		 *                       width: 25px; height: 25px;
-		 *                       background-color: yellow;
-		 *                       color: black;
-		 *                       font-weight: bold;
-		 *                       font-size: 24px;
-		 *                       text-align: center;
-		 *                       line-height: 22px;
-		 *                       border: 2px solid black;
-		 *                       border-radius: 10%;
-		 *                       margin-right: 10px;">
-		 *                       !
-		 *             </span>
-		 *             <span>
-		 *               <strong>
-		 *               Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *               </strong>
-		 *             </span>
-		 *         </div>
-		 *       </div>
+		 *      <p> Create Custom Field Folder </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		put: operations['update-custom-field-folder']
 		post?: never
 		/**
 		 * Delete Custom Field Folder
 		 * @description <div>
-		 *         <p> Create Custom Field Folder </p>
-		 *         <div>
-		 *           <span style= "display: inline-block;
-		 *                       width: 25px; height: 25px;
-		 *                       background-color: yellow;
-		 *                       color: black;
-		 *                       font-weight: bold;
-		 *                       font-size: 24px;
-		 *                       text-align: center;
-		 *                       line-height: 22px;
-		 *                       border: 2px solid black;
-		 *                       border-radius: 10%;
-		 *                       margin-right: 10px;">
-		 *                       !
-		 *             </span>
-		 *             <span>
-		 *               <strong>
-		 *               Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *               </strong>
-		 *             </span>
-		 *         </div>
-		 *       </div>
+		 *     <p> Create Custom Field Folder </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		delete: operations['delete-custom-field-folder']
 		options?: never
@@ -255,28 +136,11 @@ export interface paths {
 		/**
 		 * Get Custom Fields By Object Key
 		 * @description <div>
-		 *                       <p> Get Custom Fields By Object Key</p>
-		 *                       <div>
-		 *                         <span style= "display: inline-block;
-		 *                                     width: 25px; height: 25px;
-		 *                                     background-color: yellow;
-		 *                                     color: black;
-		 *                                     font-weight: bold;
-		 *                                     font-size: 24px;
-		 *                                     text-align: center;
-		 *                                     line-height: 22px;
-		 *                                     border: 2px solid black;
-		 *                                     border-radius: 10%;
-		 *                                     margin-right: 10px;">
-		 *                                     !
-		 *                           </span>
-		 *                           <span>
-		 *                             <strong>
-		 *                             Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
-		 *                             </strong>
-		 *                           </span>
-		 *                       </div>
-		 *                     </div>
+		 *      <p> Get Custom Fields By Object Key </p>
+		 *      </div>
+		 *      :::info
+		 *      Only supports Custom Objects and Company (Business) today. Will be extended to other Standard Objects in the future.
+		 *      :::
 		 */
 		get: operations['get-custom-fields-by-object-key']
 		put?: never

@@ -8,7 +8,7 @@ export interface paths {
 		}
 		/**
 		 * Get Location where app is installed
-		 * @description This API allows you fetch location where app is installed upon
+		 * @description Fetch the locations where the app is installed.
 		 */
 		get: operations['get-installed-location']
 		put?: never
@@ -30,7 +30,7 @@ export interface paths {
 		put?: never
 		/**
 		 * Get Location Access Token from Agency Token
-		 * @description This API allows you to generate locationAccessToken from AgencyAccessToken
+		 * @description Generate location OAuth access token from agency OAuth access token.
 		 */
 		post: operations['get-location-access-token']
 		delete?: never
@@ -50,7 +50,7 @@ export interface paths {
 		put?: never
 		/**
 		 * Get Access Token
-		 * @description Use Access Tokens to access GoHighLevel resources on behalf of an authenticated location/company.
+		 * @description Generate token to access CRM resources on behalf of an authenticated location/company.
 		 */
 		post: operations['get-access-token']
 		delete?: never
@@ -70,20 +70,26 @@ export interface components {
 			statusCode?: number
 		}
 		GetAccessCodebodyDto: {
-			/** @description The ID provided by GHL for your integration */
+			/** @description The ID provided by CRM for your integration */
 			client_id: string
+			/** @description The client secret provided by CRM for your integration */
 			client_secret: string
+			/** @description The authorization code received from the authorization endpoint (required for authorization_code grant) */
 			code?: string
-			/** @enum {string} */
+			/**
+			 * @description The OAuth2 grant type — authorization_code, refresh_token, or client_credentials
+			 * @enum {string}
+			 */
 			grant_type:
 				| 'authorization_code'
 				| 'refresh_token'
 				| 'client_credentials'
 			/**
 			 * @description The redirect URI for your application
-			 * @example https://myapp.com/oauth/callback/gohighlevel
+			 * @example https://myapp.com/oauth/callback/test
 			 */
 			redirect_uri?: string
+			/** @description The refresh token used to obtain a new access token (required for refresh_token grant) */
 			refresh_token?: string
 			/**
 			 * @description The type of token to be requested
@@ -93,7 +99,10 @@ export interface components {
 			user_type?: 'Company' | 'Location'
 		}
 		GetAccessCodeSuccessfulResponseDto: {
-			/** @example ab12dc0ae1234a7898f9ff06d4f69gh */
+			/**
+			 * @description The OAuth2 access token
+			 * @example ab12dc0ae1234a7898f9ff06d4f69gh
+			 */
 			access_token?: string
 			/**
 			 * @description Boolean indicating if user approved all locations during bulk installation (only for company tokens)
@@ -112,14 +121,20 @@ export interface components {
 			 * @example l1C08ntBrFjLS0elLIYU
 			 */
 			companyId?: string
-			/** @example 86399 */
+			/**
+			 * @description Time in seconds until the access token expires
+			 * @example 86399
+			 */
 			expires_in?: number
 			/**
 			 * @description Boolean to control if user wants app to be automatically installed to future locations (only for company tokens)
 			 * @example true
 			 */
 			installToFutureLocations?: boolean
-			/** @example Bearer */
+			/**
+			 * @description Indicates whether the installation was performed as a bulk installation
+			 * @example false
+			 */
 			isBulkInstallation?: boolean
 			/**
 			 * @description Location ID - Present only for Sub-Account Access Token
@@ -131,18 +146,30 @@ export interface components {
 			 * @example l1C08ntBrFjLS0elLIYU
 			 */
 			planId?: string
-			/** @example xy34dc0ae1234a4858f9ff06d4f66ba */
+			/**
+			 * @description The OAuth2 refresh token used to obtain a new access token
+			 * @example xy34dc0ae1234a4858f9ff06d4f66ba
+			 */
 			refresh_token?: string
-			/** @example conversations/message.readonly conversations/message.write */
+			/**
+			 * @description Space-separated list of scopes the access token has access to
+			 * @example conversations/message.readonly conversations/message.write
+			 */
 			scope?: string
-			/** @example Bearer */
+			/**
+			 * @description The token type (always Bearer)
+			 * @example Bearer
+			 */
 			token_type?: string
 			/**
 			 * @description USER ID - Represent user id of person who performed installation
 			 * @example l1C08ntBrFjLS0elLIYU
 			 */
 			userId: string
-			/** @example Location */
+			/**
+			 * @description The user type associated with the token (Location or Company)
+			 * @example Location
+			 */
 			userType?: string
 		}
 		GetInstalledLocationsSuccessfulResponseDto: {
@@ -156,12 +183,29 @@ export interface components {
 			 * @example true
 			 */
 			installToFutureLocations?: boolean
+			/**
+			 * @description List of locations with their installation status for the requested app
+			 * @example [
+			 *       {
+			 *         "_id": "0IHuJvc2ofPAAA8GzTRi",
+			 *         "name": "John Deo",
+			 *         "address": "47 W 13th St, New York, NY 10011, USA",
+			 *         "isInstalled": true
+			 *       }
+			 *     ]
+			 */
 			locations?: components['schemas']['InstalledLocationSchema'][]
 		}
 		GetLocationAccessCodeBodyDto: {
-			/** @description Company Id of location you want to request token for */
+			/**
+			 * @description Company Id of location you want to request token for
+			 * @example tDtDnQdgm2LXpyiqYvZ6
+			 */
 			companyId: string
-			/** @description The location ID for which you want to obtain accessToken */
+			/**
+			 * @description The location ID for which you want to obtain accessToken
+			 * @example l1C08ntBrFjLS0elLIYU
+			 */
 			locationId: string
 		}
 		GetLocationAccessTokenSuccessfulResponseDto: {
@@ -191,11 +235,19 @@ export interface components {
 			 */
 			planId?: string
 			/**
+			 * @description The OAuth2 refresh token used to obtain a new access token for this specific location
+			 * @example eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30
+			 */
+			refresh_token?: string
+			/**
 			 * @description Scopes the following accessToken have access to
 			 * @example conversations/message.readonly conversations/message.write
 			 */
 			scope?: string
-			/** @example Bearer */
+			/**
+			 * @description The token type (always Bearer)
+			 * @example Bearer
+			 */
 			token_type?: string
 			/**
 			 * @description USER ID - Represent user id of person who performed installation
@@ -277,9 +329,13 @@ export interface operations {
 				appId: string
 				/** @description Parameter to search by the companyId */
 				companyId: string
+				/** @description Filter locations installed on or after this date (ISO 8601) */
+				installedAfter?: string
+				/** @description Filter locations installed on or before this date (ISO 8601) */
+				installedBefore?: string
 				/** @description Filters out location which are installed for specified app under the specified company */
 				isInstalled?: boolean
-				/** @description Parameter to limit the number installed locations */
+				/** @description Parameter to limit the number installed locations (max 100) */
 				limit?: string
 				/** @description locationId */
 				locationId?: string
@@ -289,8 +345,12 @@ export interface operations {
 				planId?: string
 				/** @description Parameter to search for the installed location by name */
 				query?: string
+				/** @description When true, restricts the list to locations the current user has access to (for restricted agency admins and account admins). When false or omitted, no user-based filter is applied for installed list; for backward compatibility, install list (isInstalled=false) is still filtered by user when this param is omitted. */
+				restrictToUserLocations?: boolean
 				/** @description Parameter to skip the number installed locations */
 				skip?: string
+				/** @description Sort order for installedAt date. Defaults to desc (latest first) */
+				sortOrder?: 'asc' | 'desc'
 				/** @description VersionId of the app */
 				versionId?: string
 			}

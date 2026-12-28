@@ -1561,7 +1561,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1618,7 +1618,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique identifier for the action */
@@ -1671,7 +1671,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique identifier for the action */
@@ -1733,7 +1733,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique identifier for the action */
@@ -1793,7 +1793,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1843,7 +1843,7 @@ export interface operations {
 			query?: never
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -1900,7 +1900,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique agent identifier */
@@ -1956,7 +1956,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique agent identifier */
@@ -2010,7 +2010,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Unique agent identifier */
@@ -2098,7 +2098,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path?: never
 			cookie?: never
@@ -2142,7 +2142,7 @@ export interface operations {
 			}
 			header: {
 				/** @description API Version */
-				Version: '2021-04-15'
+				Version: '2021-07-28'
 			}
 			path: {
 				/** @description Call ID */

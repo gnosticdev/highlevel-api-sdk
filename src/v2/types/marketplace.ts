@@ -32,6 +32,7 @@ export interface paths {
 		}
 		/**
 		 * Get rebilling config for an app subscription and usage plans
+		 * @deprecated
 		 * @description Get rebilling config for an app subscription and usage plans for the authenticated sub-account. This endpoint returns the subscription and usage plans for an app.
 		 */
 		get: operations['get-rebilling-config-for-app']
@@ -125,6 +126,26 @@ export interface paths {
 		 * @description Migrates an external authentication connection credentials (basic or oauth2) for a specific app and location. This endpoint validates the app configuration, stores credentials safely in CRM's native encrypted storage. With this the lifecycle of the token is managed by CRM.
 		 */
 		post: operations['migrateConnection']
+		delete?: never
+		options?: never
+		head?: never
+		patch?: never
+		trace?: never
+	}
+	'/marketplace/webhook/verification-key/{kid}': {
+		parameters: {
+			query?: never
+			header?: never
+			path?: never
+			cookie?: never
+		}
+		/**
+		 * Get webhook verification key
+		 * @description Returns the Ed25519 public key for the key id sent in the webhook signature key id header. Use it to verify the webhook signature header. Keys are immutable, so cache them by kid.
+		 */
+		get: operations['getVerificationKey']
+		put?: never
+		post?: never
 		delete?: never
 		options?: never
 		head?: never
@@ -338,6 +359,11 @@ export interface components {
 			 */
 			displayName?: string
 			/**
+			 * @description Account email metadata for the migrated connection
+			 * @example user@example.com
+			 */
+			email?: string
+			/**
 			 * @description Timestamp for access token expiry (optional for oauth2)
 			 * @example 1735689600000
 			 */
@@ -347,6 +373,12 @@ export interface components {
 			 * @example 3600000
 			 */
 			expiryIn?: number
+			/**
+			 * @description Source of the account identity metadata
+			 * @example manual
+			 * @enum {string}
+			 */
+			identitySource?: 'provider' | 'manual'
 			/**
 			 * @description Whether this is the default connection for the location (optional, defaults to false)
 			 * @example false
@@ -358,7 +390,7 @@ export interface components {
 			 */
 			locationId: string
 			/**
-			 * @description Refresh token (required when type is oauth2)
+			 * @description Refresh token. Omit only when the provider issues long-lived, non-refreshable tokens (e.g. TikTok Marketing API, ClickUp) and therefore never returns one. Callers are responsible for supplying it whenever their app has a refresh endpoint configured: the migration stores exactly what it is given and replaces any previously stored secret, so omitting a refresh token the connection needs will leave it unable to refresh once the access token expires. Must be a non-empty string when supplied — null is rejected.
 			 * @example 1//0gHq5F...
 			 */
 			refreshToken?: string
@@ -596,6 +628,42 @@ export interface components {
 			 * @example action / message
 			 */
 			usageUnit: string
+		}
+		WebhookVerificationKeyNotFoundDto: {
+			/**
+			 * @description HTTP error name
+			 * @example Not Found
+			 */
+			error: string
+			/**
+			 * @description Error message
+			 * @example Webhook verification key not found
+			 */
+			message: string
+			/**
+			 * @description HTTP status code
+			 * @example 404
+			 */
+			statusCode: number
+		}
+		WebhookVerificationKeyResponseDto: {
+			/**
+			 * @description Signature algorithm
+			 * @example Ed25519
+			 */
+			algorithm: string
+			/**
+			 * @description Key id the public key belongs to
+			 * @example Xw3n1f8QeVZb2K0d
+			 */
+			kid: string
+			/**
+			 * @description PEM-encoded (SPKI) public key used to verify the webhook signature header
+			 * @example -----BEGIN PUBLIC KEY-----
+			 *     MCowBQYDK2VwAyEA...
+			 *     -----END PUBLIC KEY-----
+			 */
+			publicKey: string
 		}
 		WhitelabelDetailsDTO: {
 			/**
@@ -1256,6 +1324,46 @@ export interface operations {
 				}
 				content: {
 					'application/json': components['schemas']['InternalServerErrorDTO']
+				}
+			}
+		}
+	}
+	getVerificationKey: {
+		parameters: {
+			query?: never
+			header?: never
+			path: {
+				/** @description Key id from the signature key id header of the webhook */
+				kid: string
+			}
+			cookie?: never
+		}
+		requestBody?: never
+		responses: {
+			200: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WebhookVerificationKeyResponseDto']
+				}
+			}
+			/** @description No key has this kid */
+			404: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['WebhookVerificationKeyNotFoundDto']
+				}
+			}
+			/** @description The kid is not in the expected format */
+			422: {
+				headers: {
+					[name: string]: unknown
+				}
+				content: {
+					'application/json': components['schemas']['UnprocessableDTO']
 				}
 			}
 		}
